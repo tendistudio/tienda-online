@@ -17,8 +17,27 @@ Tienda online para un almacén de barrio. El cliente recorre los pasillos, arma 
 - Botón para compartir cada producto (WhatsApp, Facebook o copiar link) con vista previa al pegar el link.
 - Pensada primero para celular y accesible (teclado, lector de pantalla, contraste, movimiento reducido).
 
+- Retiro en el local o envío por zona, con envío gratis desde un monto y pedido mínimo.
+- Medios de pago y aviso de "estamos cerrados" según el horario del local.
+
+## Otra demo: tienda de ropa
+**Malva Indumentaria:** https://tendistudio.github.io/tienda-online/ropa/ (mismo motor, otro diseño, con talles y colores).
+
+<img src="docs/ropa/escritorio.jpg" alt="Tienda de ropa en escritorio" width="640">
+
 ## Cómo adaptarla a otro negocio
-Todo se configura en `js/data.js`: nombre, WhatsApp, redes, dirección, horarios y productos (precio, precio anterior, stock, categoría e imagen).
+Cada tienda es una carpeta con su `index.html`, su `data.js` (nombre, WhatsApp, redes, horarios, envíos, medios de pago y productos) y su hoja de estilos. El resto del código es compartido.
+
+### Productos desde Google Sheets
+El dueño puede cambiar precios y stock desde el celular, sin tocar código:
+1. Importar `docs/productos-ejemplo.csv` en una planilla de Google (Archivo > Importar).
+2. Archivo > Compartir > Publicar en la web > elegir la hoja y "Valores separados por comas (.csv)" > Publicar.
+3. Pegar ese link en `sheetCsvUrl` dentro de `data.js`.
+
+Los cambios aparecen en la tienda a los pocos minutos. Si la planilla no responde, la tienda sigue con los productos de `data.js`.
+
+### Cartel con QR
+`cartel.html` (y `ropa/cartel.html`) es un cartel A5 listo para imprimir y pegar en el mostrador: los clientes escanean el QR y piden desde el celular.
 
 ## Tecnología
 HTML, CSS y JavaScript sin frameworks ni paso de compilación. La lógica del carrito (`js/cart.js`) está separada de la interfaz y tiene tests:

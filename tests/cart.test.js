@@ -30,8 +30,8 @@ test("setQty cambia la cantidad, respeta stock y borra con 0 o menos", () => {
 test("cartLines, cartTotal y cartCount ignoran productos que ya no existen", () => {
   const cart = { leche: 2, pan: 1, borrado: 5 };
   assert.deepEqual(cartLines(cart, products), [
-    { product: leche, qty: 2, subtotal: 2400 },
-    { product: pan, qty: 1, subtotal: 2500 },
+    { product: leche, qty: 2, subtotal: 2400, key: "leche" },
+    { product: pan, qty: 1, subtotal: 2500, key: "pan" },
   ]);
   assert.equal(cartTotal(cart, products), 4900);
   assert.equal(cartCount(cart, products), 3);

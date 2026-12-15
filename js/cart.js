@@ -5,43 +5,104 @@ const clone = (cart) => ({ ...cart });
 const stockLimit = (product) =>
   Number.isFinite(product.stock) ? product.stock : Infinity;
 
-export function addItem(cart, product, qty = 1) {
-  if (!product || !product.id) return clone(cart);
+const hasSizes = (product) => Array.isArray(product?.sizes) && product.sizes.length > 0;
+const hasColors = (product) => Array.isArray(product?.colors) && product.colors.length > 0;
+const hasVariants = (product) => hasSizes(product) || hasColors(product);
 
+export function variantKey(product, variant) {
+  if (!product || !product.id) return "";
+  if (!hasVariants(product)) return product.id;
+
+  const size = hasSizes(product) ? variant?.size ?? "" : "";
+  const color = hasColors(product) ? variant?.color ?? "" : "";
+  return `${product.id}|${size}|${color}`;
+}
+
+// Devuelve la variante normalizada (solo las dimensiones del producto) o null si es inválida.
+const cleanVariant = (product, variant) => {
+  if (!hasVariants(product)) return {};
+
+  const size = variant?.size;
+  const color = variant?.color;
+
+  if (hasSizes(product) && !product.sizes.includes(size)) return null;
+  if (hasColors(product) && !product.colors.includes(color)) return null;
+
+  const clean = {};
+  if (hasSizes(product)) clean.size = size;
+  if (hasColors(product)) clean.color = color;
+  return clean;
+};
+
+// Suma las unidades del producto en el carrito, excluyendo la clave indicada.
+const stockUsed = (cart, product, exceptKey = null) => {
+  if (!hasVariants(product)) {
+    return exceptKey === product.id ? 0 : Number(cart[product.id]) || 0;
+  }
+
+  const prefix = `${product.id}|`;
+  let sum = 0;
+  for (const [key, qty] of Object.entries(cart)) {
+    if (key === exceptKey || !key.startsWith(prefix)) continue;
+    sum += Number(qty) || 0;
+  }
+  return sum;
+};
+
+export function addItem(cart, product, qty = 1, variant) {
+  if (!product || !product.id) return clone(cart);
+  const clean = cleanVariant(product, variant);
+  if (clean === null) return clone(cart);
+
+  const key = variantKey(product, clean);
   const next = clone(cart);
-  const current = Number(next[product.id]) || 0;
+  const current = Number(next[key]) || 0;
+  const limit = stockLimit(product) - stockUsed(next, product, key);
   const desired = current + Math.floor(Number(qty) || 0);
-  const capped = Math.min(desired, stockLimit(product));
+  const capped = Math.min(desired, limit);
 
   if (capped <= 0) {
-    delete next[product.id];
+    delete next[key];
     return next;
   }
 
-  next[product.id] = capped;
+  next[key] = capped;
   return next;
 }
 
-export function setQty(cart, product, qty) {
+export function setQty(cart, product, qty, variant) {
   if (!product || !product.id) return clone(cart);
+  const clean = cleanVariant(product, variant);
+  if (clean === null) return clone(cart);
 
+  const key = variantKey(product, clean);
   const next = clone(cart);
   const requested = Math.floor(Number(qty) || 0);
 
   if (requested <= 0) {
-    delete next[product.id];
+    delete next[key];
     return next;
   }
 
-  const capped = Math.min(requested, stockLimit(product));
+  const limit = stockLimit(product) - stockUsed(next, product, key);
+  const capped = Math.min(requested, limit);
   if (capped <= 0) {
-    delete next[product.id];
+    delete next[key];
     return next;
   }
 
-  next[product.id] = capped;
+  next[key] = capped;
   return next;
 }
+
+// Claves del carrito que pertenecen a un producto, en el orden del objeto.
+const keysForProduct = (cart, product) => {
+  if (!hasVariants(product)) {
+    return product.id in cart ? [product.id] : [];
+  }
+  const prefix = `${product.id}|`;
+  return Object.keys(cart).filter((key) => key.startsWith(prefix));
+};
 
 // Recorre `products` (no el carrito) para conservar el orden del catálogo
 // e ignorar ids que ya no existen en la lista de productos.
@@ -49,17 +110,37 @@ export function cartLines(cart, products = []) {
   const lines = [];
 
   for (const product of products) {
-    const qty = Number(cart[product.id]) || 0;
-    if (qty <= 0) continue;
+    for (const key of keysForProduct(cart, product)) {
+      const qty = Number(cart[key]) || 0;
+      if (qty <= 0) continue;
 
-    lines.push({
-      product,
-      qty,
-      subtotal: product.price * qty,
-    });
+      const line = {
+        product,
+        qty,
+        subtotal: product.price * qty,
+        key,
+      };
+
+      if (hasVariants(product)) {
+        const [, size = "", color = ""] = key.split("|");
+        const variant = {};
+        if (hasSizes(product) && size) variant.size = size;
+        if (hasColors(product) && color) variant.color = color;
+        line.variant = variant;
+      }
+
+      lines.push(line);
+    }
   }
 
   return lines;
+}
+
+export function variantLabel(variant) {
+  if (!variant) return "";
+  return [variant.size, variant.color]
+    .filter((v) => v !== undefined && v !== null && String(v).trim() !== "")
+    .join(", ");
 }
 
 export function cartTotal(cart, products = []) {
@@ -190,8 +271,10 @@ export function whatsappUrl(
 
   const textLines = ["Hola! Quiero hacer este pedido:"];
 
-  for (const { product, qty, subtotal } of lines) {
-    textLines.push(`${qty} x ${product.name} - ${formatPrice(subtotal)}`);
+  for (const { product, qty, subtotal, variant } of lines) {
+    const label = variant ? variantLabel(variant) : "";
+    const nameWithVariant = label ? `${product.name} (${label})` : product.name;
+    textLines.push(`${qty} x ${nameWithVariant} - ${formatPrice(subtotal)}`);
   }
 
   const subtotal = cartTotal(cart, products);

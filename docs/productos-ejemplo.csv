@@ -1,0 +1,31 @@
+Nombre,Categoría,Precio,Precio anterior,Stock,Imagen,Descripción,Talles,Colores,ID
+Yerba mate 1 kg,Almacén,5800,6800,12,img/yerba-1kg.jpg,"Con palo, rinde parejo y no se lava rápido.",,,yerba-1kg
+Arroz largo fino 1 kg,Almacén,2200,,2,img/arroz-1kg.jpg,"Suelto y parejo, ideal para guisos y ensaladas.",,,arroz-1kg
+Aceite de girasol 1 L,Almacén,3600,,3,img/aceite-girasol-1l.jpg,"Sabor suave para freír, saltear y aderezar.",,,aceite-girasol-1l
+"Gaseosa cola 2,25 L",Bebidas,3400,3900,10,img/gaseosa-225l.jpg,"La de siempre, bien fría, para toda la mesa.",,,gaseosa-225l
+"Agua mineral sin gas 1,5 L",Bebidas,1400,,18,img/agua-mineral-15l.jpg,"Liviana y fresca, para tener siempre en la heladera.",,,agua-mineral-15l
+Cerveza rubia lata 473 ml,Bebidas,2200,,6,img/cerveza-lata-473.jpg,"Lata grande, bien fría, para el asado del domingo.",,,cerveza-lata-473
+Leche entera 1 L,Lácteos,1500,1700,9,img/leche-entera-1l.jpg,"Larga vida, rinde para el café y la merienda.",,,leche-entera-1l
+Yogur entero 200 g,Lácteos,1600,,3,img/yogurt-200g.jpg,"Cremoso, con el dulzor justo para el postre.",,,yogurt-200g
+Queso cremoso 500 g,Lácteos,5400,,0,img/queso-cremoso-500g.jpg,"Corte parejo, tierno y fácil de untar.",,,queso-cremoso-500g
+Manzana roja 1 kg,Frutas y verduras,2900,,14,img/manzana-roja-kg.jpg,"Dulce y crocante, para la vianda y la merienda.",,,manzana-roja-kg
+Tomate perita 1 kg,Frutas y verduras,2600,,7,img/tomate-perita-kg.jpg,"Firme y sabroso, anda bien para salsa y ensalada.",,,tomate-perita-kg
+Pan lactal 500 g,Panadería,2700,,5,img/pan-lactal.jpg,"Rebanado y tierno, listo para el tostado.",,,pan-lactal
+Pan francés 1 kg,Panadería,3400,,1,img/pan-frances-kg.jpg,"Recién horneado, con corteza crocante.",,,pan-frances-kg
+Detergente 750 ml,Limpieza,2800,3300,11,img/detergente-750ml.jpg,Rinde bastante y corta bien la grasa.,,,detergente-750ml
+Lavandina 1 L,Limpieza,1800,,4,img/lavandina-1l.jpg,"Para pisos, baño y todo lo que pida desinfección.",,,lavandina-1l
+Jabón en polvo 500 g,Limpieza,3300,,0,img/jabon-polvo-500g.jpg,Buen espumado para el lavado de todos los días.,,,jabon-polvo-500g
+Fideos guiseros 500 g,Almacén,1300,,15,img/fideos-guiseros-500g.jpg,"Tirabuzón de sémola, no se pasan de cocción.",,,fideos-guiseros-500g
+Harina 000 1 kg,Almacén,1100,,8,img/harina-000-1kg.jpg,"Para tortas, rebozar y espesar salsas.",,,harina-000-1kg
+Jugo de naranja 1 L,Bebidas,2300,,7,img/jugo-naranja-1l.jpg,"Exprimido y bien frío, para el desayuno.",,,jugo-naranja-1l
+Vino tinto Malbec 750 ml,Bebidas,4800,,5,img/vino-tinto-750.jpg,"Mendocino, ideal para el asado.",,,vino-tinto-750
+Manteca 200 g,Lácteos,2600,,6,img/manteca-200g.jpg,Para untar en la tostada o cocinar.,,,manteca-200g
+Dulce de leche 400 g,Lácteos,3200,,9,img/dulce-de-leche-400g.jpg,"Clásico, espeso, de cuchara.",,,dulce-de-leche-400g
+Banana 1 kg,Frutas y verduras,2100,2500,12,img/banana-kg.jpg,"Maduras justas, para la licuadora o la vianda.",,,banana-kg
+Papa 1 kg,Frutas y verduras,1200,,20,img/papa-kg.jpg,"Negra, para puré, horno o fritas.",,,papa-kg
+Lechuga criolla,Frutas y verduras,1300,,3,img/lechuga-criolla.jpg,"Fresca del día, por planta.",,,lechuga-criolla
+Facturas (docena),Panadería,6000,7200,4,img/facturas-docena.jpg,"Medialunas y vigilantes, del horno de la mañana.",,,facturas-docena
+Bizcochitos de grasa 250 g,Panadería,1900,,6,img/bizcochitos-250g.jpg,"Hojaldrados, para acompañar el mate.",,,bizcochitos-250g
+Prepizza x2,Panadería,2500,,0,img/prepizza-x2.jpg,"Masa de la casa, lista para el horno.",,,prepizza-x2
+Esponjas x3,Limpieza,1500,,10,img/esponjas-x3.jpg,"Doble faz, para la cocina.",,,esponjas-x3
+Papel higiénico x4,Limpieza,3100,,8,img/papel-higienico-x4.jpg,"Hoja doble, 30 m cada rollo.",,,papel-higienico-x4

@@ -1,0 +1,6 @@
+{
+  "name": "tienda-online",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

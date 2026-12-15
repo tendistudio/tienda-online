@@ -5,6 +5,23 @@ export const STORE = {
   facebook: "https://facebook.com/",
   address: "Av. Rivadavia 14200, Buenos Aires",
   hours: "Lun a sáb de 8 a 21 h · Domingos de 9 a 14 h",
+  timeZone: "America/Argentina/Buenos_Aires",
+  schedule: [
+    { days: [1, 2, 3, 4, 5, 6], open: "08:00", close: "21:00" },
+    { days: [0], open: "09:00", close: "14:00" },
+  ],
+  delivery: {
+    pickup: true,
+    zones: [
+      { id: "centro", name: "Centro", cost: 1500 },
+      { id: "barrio-norte", name: "Barrio Norte", cost: 2500 },
+      { id: "afueras", name: "Afueras", cost: 3500 },
+    ],
+    freeFrom: 30000,
+    minOrder: 8000,
+  },
+  payments: ["Efectivo", "Transferencia", "Mercado Pago"],
+  paymentNote: "Si pagás por transferencia o Mercado Pago, te pasamos los datos por WhatsApp.",
 };
 
 export const PRODUCTS = [

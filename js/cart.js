@@ -78,7 +78,113 @@ export function formatPrice(n) {
   return `${sign}$${digits}`;
 }
 
-export function whatsappUrl(phone, cart, products, { name = "", notes = "" } = {}) {
+export function shippingCost(subtotal, choice, delivery = {}) {
+  if (!choice) return null;
+  if (choice.method === "pickup") return 0;
+  if (choice.method !== "delivery") return null;
+
+  const freeFrom = delivery?.freeFrom;
+  if (freeFrom !== undefined && freeFrom !== null && Number.isFinite(Number(freeFrom))) {
+    if (subtotal >= Number(freeFrom)) return 0;
+  }
+
+  const zones = Array.isArray(delivery?.zones) ? delivery.zones : [];
+  const zone = zones.find((z) => z.id === choice.zone);
+  if (!zone) return null;
+
+  return Number(zone.cost) || 0;
+}
+
+export function missingForMinimum(subtotal, delivery = {}) {
+  const raw = delivery?.minOrder;
+  if (raw === undefined || raw === null || !Number.isFinite(Number(raw))) return 0;
+
+  const min = Number(raw);
+  if (min <= 0 || subtotal >= min) return 0;
+  return min - subtotal;
+}
+
+export function missingForFreeShipping(subtotal, delivery = {}) {
+  const raw = delivery?.freeFrom;
+  if (raw === undefined || raw === null || !Number.isFinite(Number(raw))) return null;
+
+  const freeFrom = Number(raw);
+  return subtotal >= freeFrom ? 0 : freeFrom - subtotal;
+}
+
+const parseHHMM = (value) => {
+  const [h, m] = String(value ?? "").split(":").map(Number);
+  if (!Number.isFinite(h) || !Number.isFinite(m)) return null;
+  return h * 60 + m;
+};
+
+export function storeStatus(date, hours, timeZone) {
+  if (!Array.isArray(hours) || hours.length === 0) {
+    return { open: true, nextOpen: null };
+  }
+
+  const now = date instanceof Date ? date : new Date(date);
+
+  // El día/hora se calculan en la zona del local, no en la del visitante.
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).formatToParts(now);
+
+  const part = (type) => parts.find((p) => p.type === type)?.value ?? "";
+  const year = Number(part("year"));
+  const month = Number(part("month"));
+  const day = Number(part("day"));
+  const hour = Number(part("hour")) % 24;
+  const minute = Number(part("minute"));
+
+  const today = new Date(Date.UTC(year, month - 1, day)).getUTCDay();
+  const current = hour * 60 + minute;
+
+  for (const segment of hours) {
+    if (!segment?.days?.includes(today)) continue;
+
+    const open = parseHHMM(segment.open);
+    const close = parseHHMM(segment.close);
+    if (open === null || close === null) continue;
+
+    if (current >= open && current < close) return { open: true, nextOpen: null };
+  }
+
+  for (let dayOffset = 0; dayOffset <= 7; dayOffset++) {
+    const weekday = (today + dayOffset) % 7;
+    let best = null;
+
+    for (const segment of hours) {
+      if (!segment?.days?.includes(weekday)) continue;
+
+      const open = parseHHMM(segment.open);
+      if (open === null) continue;
+      // Si es hoy, solo sirven aperturas posteriores a la hora actual.
+      if (dayOffset === 0 && open <= current) continue;
+
+      if (best === null || open < best.minutes) {
+        best = { minutes: open, time: segment.open };
+      }
+    }
+
+    if (best) return { open: false, nextOpen: { dayOffset, time: best.time } };
+  }
+
+  return { open: false, nextOpen: null };
+}
+
+export function whatsappUrl(
+  phone,
+  cart,
+  products,
+  { name = "", notes = "", address = "", delivery, payment } = {}
+) {
   const digits = String(phone ?? "").replace(/\D/g, "");
   const lines = cartLines(cart, products);
 
@@ -88,12 +194,31 @@ export function whatsappUrl(phone, cart, products, { name = "", notes = "" } = {
     textLines.push(`${qty} x ${product.name} - ${formatPrice(subtotal)}`);
   }
 
-  textLines.push(`Total: ${formatPrice(cartTotal(cart, products))}`);
+  const subtotal = cartTotal(cart, products);
 
+  if (delivery) {
+    textLines.push(`Subtotal: ${formatPrice(subtotal)}`);
+
+    const label = String(delivery.label ?? "").trim();
+    const cost = delivery.free ? 0 : Number(delivery.cost) || 0;
+
+    if (delivery.free) textLines.push(`${label}: gratis`);
+    else if (cost === 0) textLines.push(label);
+    else textLines.push(`${label}: ${formatPrice(cost)}`);
+
+    textLines.push(`Total: ${formatPrice(subtotal + cost)}`);
+  } else {
+    textLines.push(`Total: ${formatPrice(subtotal)}`);
+  }
+
+  const cleanPayment = String(payment ?? "").trim();
   const cleanName = String(name).trim();
+  const cleanAddress = String(address).trim();
   const cleanNotes = String(notes).trim();
 
+  if (cleanPayment) textLines.push(`Pago: ${cleanPayment}`);
   if (cleanName) textLines.push(`Nombre: ${cleanName}`);
+  if (cleanAddress) textLines.push(`Dirección: ${cleanAddress}`);
   if (cleanNotes) textLines.push(`Notas: ${cleanNotes}`);
 
   const text = textLines.join("\n");

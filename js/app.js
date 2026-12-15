@@ -6,11 +6,17 @@ import {
   cartCount,
   formatPrice,
   discountPercent,
+  shippingCost,
+  missingForMinimum,
+  missingForFreeShipping,
+  storeStatus,
   whatsappUrl,
 } from "./cart.js";
 import { STORE, PRODUCTS } from "./data.js";
 
 const STORAGE_KEY = "minimarket-la-esquina.cart";
+const CHECKOUT_KEY = "minimarket-la-esquina.checkout";
+const DAY_FALLBACK = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 
 const CATEGORY_COLORS = {
   "Almacén": "#b45309",
@@ -58,23 +64,39 @@ const cartEmptyEl = document.getElementById("cart-empty");
 const cartContinueBtn = document.getElementById("cart-continue");
 const cartFilledEl = document.getElementById("cart-filled");
 const cartLinesEl = document.getElementById("cart-lines");
+const cartSubtotalEl = document.getElementById("cart-subtotal");
+const shippingLabelEl = document.getElementById("cart-shipping-label");
+const shippingCostEl = document.getElementById("cart-shipping-cost");
 const cartTotalEl = document.getElementById("cart-total-price");
+const deliveryPickupRadio = document.getElementById("delivery-pickup");
+const deliveryHomeRadio = document.getElementById("delivery-delivery");
+const deliveryDetailsEl = document.getElementById("delivery-details");
+const deliveryZoneEl = document.getElementById("delivery-zone");
+const deliveryAddressEl = document.getElementById("delivery-address");
+const paymentOptionsEl = document.getElementById("payment-options");
+const paymentNoteEl = document.getElementById("payment-note");
+const noticeMinEl = document.getElementById("notice-min");
+const noticeFreeEl = document.getElementById("notice-free");
 const customerName = document.getElementById("customer-name");
 const customerNotes = document.getElementById("customer-notes");
 const waLink = document.getElementById("wa-link");
+const waHintEl = document.getElementById("wa-hint");
 const toastEl = document.getElementById("toast");
 const shareMenu = document.getElementById("share-menu");
 const footerAddress = document.getElementById("footer-address");
 const footerHours = document.getElementById("footer-hours");
 const footerIg = document.getElementById("footer-ig");
 const footerFb = document.getElementById("footer-fb");
+const closedBannerEl = document.getElementById("closed-banner");
+const closedNoteEl = document.getElementById("closed-note");
 
 /* ---------- estado ---------- */
 const CATEGORIES = [...new Set(PRODUCTS.map((p) => p.category))];
 const productById = new Map(PRODUCTS.map((p) => [p.id, p]));
-const state = { cart: loadCart(), query: "", category: "Todas" };
+const state = { cart: loadCart(), checkout: loadCheckout(), query: "", category: "Todas" };
 const cardRefs = new Map();
 const chipButtons = [];
+const paymentRadios = [];
 
 /* ---------- utilidades ---------- */
 function normalize(text) {
@@ -146,6 +168,40 @@ function saveCart() {
   }
 }
 
+function loadCheckout() {
+  const payments = STORE.payments || [];
+  const zones = STORE.delivery?.zones || [];
+  const fallback = {
+    method: "pickup",
+    zone: "",
+    address: "",
+    name: "",
+    payment: payments[0] || "",
+  };
+  try {
+    const raw = window.localStorage.getItem(CHECKOUT_KEY);
+    if (!raw) return fallback;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object") return fallback;
+    const method = parsed.method === "delivery" ? "delivery" : "pickup";
+    const zone = zones.some((z) => z.id === parsed.zone) ? parsed.zone : "";
+    const address = typeof parsed.address === "string" ? parsed.address.slice(0, 200) : "";
+    const name = typeof parsed.name === "string" ? parsed.name.slice(0, 80) : "";
+    const payment = payments.includes(parsed.payment) ? parsed.payment : fallback.payment;
+    return { method, zone, address, name, payment };
+  } catch {
+    return fallback;
+  }
+}
+
+function saveCheckout() {
+  try {
+    window.localStorage.setItem(CHECKOUT_KEY, JSON.stringify(state.checkout));
+  } catch {
+    // Sin almacenamiento se pierde el recuerdo de entrega y pago, nada más.
+  }
+}
+
 /* ---------- carrito: acciones ---------- */
 function commit(newCart, message) {
   state.cart = newCart;
@@ -186,11 +242,162 @@ function buildCartLine({ product, qty, subtotal }) {
   return li;
 }
 
-function updateWhatsAppLink() {
-  waLink.href = whatsappUrl(STORE.whatsapp, state.cart, PRODUCTS, {
-    name: customerName.value.trim(),
-    notes: customerNotes.value.trim(),
+/* ---------- entrega, pago y ticket ---------- */
+function deliveryConfig() {
+  return STORE.delivery || {};
+}
+
+function zoneById(id) {
+  const zones = deliveryConfig().zones || [];
+  return zones.find((zone) => zone.id === id) || null;
+}
+
+function buildDeliveryPayload(method, zone, shipping) {
+  if (method !== "delivery" || !zone) {
+    return { label: "Retiro en el local", cost: 0 };
+  }
+  const cost = shipping ?? 0;
+  const payload = { label: `Envío a ${zone.name}`, cost };
+  if (cost === 0) payload.free = true;
+  return payload;
+}
+
+function updateCheckout() {
+  const config = deliveryConfig();
+  const subtotal = cartTotal(state.cart, PRODUCTS);
+  const minOrder = config.minOrder ?? 0;
+  const method = state.checkout.method === "delivery" ? "delivery" : "pickup";
+  const zone = method === "delivery" ? zoneById(state.checkout.zone) : null;
+
+  const deliveryOption = method === "delivery"
+    ? { method: "delivery", zone: state.checkout.zone || undefined }
+    : { method: "pickup" };
+  const shipping = shippingCost(subtotal, deliveryOption, config);
+  const missingMin = missingForMinimum(subtotal, config);
+  const missingFree = method === "delivery" ? missingForFreeShipping(subtotal, config) : null;
+
+  // Ticket: subtotal y envío, y total con envío incluido.
+  cartSubtotalEl.textContent = formatPrice(subtotal);
+  if (method === "pickup") {
+    shippingLabelEl.textContent = "Retiro en el local";
+    shippingCostEl.textContent = "";
+  } else if (!zone) {
+    shippingLabelEl.textContent = "Envío a domicilio";
+    shippingCostEl.textContent = "—";
+  } else if (shipping === 0) {
+    shippingLabelEl.textContent = `Envío ${zone.name}`;
+    shippingCostEl.textContent = "gratis";
+  } else {
+    shippingLabelEl.textContent = `Envío ${zone.name}`;
+    shippingCostEl.textContent = formatPrice(shipping ?? 0);
+  }
+  cartTotalEl.textContent = formatPrice(subtotal + (shipping ?? 0));
+
+  deliveryDetailsEl.hidden = method !== "delivery";
+
+  // Avisos a mano del almacenero.
+  if (missingMin > 0) {
+    noticeMinEl.textContent = `El pedido mínimo es ${formatPrice(minOrder)}. Te faltan ${formatPrice(missingMin)}.`;
+    noticeMinEl.hidden = false;
+  } else {
+    noticeMinEl.textContent = "";
+    noticeMinEl.hidden = true;
+  }
+  if (missingFree !== null && missingFree > 0) {
+    noticeFreeEl.textContent = `Te faltan ${formatPrice(missingFree)} para el envío gratis.`;
+    noticeFreeEl.hidden = false;
+  } else {
+    noticeFreeEl.textContent = "";
+    noticeFreeEl.hidden = true;
+  }
+
+  // Botón de WhatsApp: se habilita solo con pedido mínimo y entrega completa.
+  const address = state.checkout.address.trim();
+  const missingParts = [];
+  if (missingMin > 0) {
+    missingParts.push(`Sumá ${formatPrice(missingMin)} más para llegar al mínimo.`);
+  }
+  if (method === "delivery") {
+    if (!zone) missingParts.push("Elegí tu zona de envío.");
+    if (!address) missingParts.push("Completá la dirección de entrega.");
+  }
+
+  if (missingParts.length === 0) {
+    const options = {
+      name: state.checkout.name.trim(),
+      notes: customerNotes.value.trim(),
+      payment: state.checkout.payment || undefined,
+      delivery: buildDeliveryPayload(method, zone, shipping),
+    };
+    if (method === "delivery" && address) options.address = address;
+    waLink.href = whatsappUrl(STORE.whatsapp, state.cart, PRODUCTS, options);
+    waLink.removeAttribute("aria-disabled");
+    waHintEl.textContent = "";
+    waHintEl.hidden = true;
+  } else {
+    waLink.removeAttribute("href");
+    waLink.setAttribute("aria-disabled", "true");
+    waHintEl.textContent = missingParts.join(" ");
+    waHintEl.hidden = false;
+  }
+}
+
+function renderPaymentOptions() {
+  const frag = document.createDocumentFragment();
+  const payments = STORE.payments || [];
+  payments.forEach((label, index) => {
+    const id = `payment-${index}`;
+    const input = document.createElement("input");
+    input.type = "radio";
+    input.name = "payment";
+    input.id = id;
+    input.value = label;
+    input.addEventListener("change", () => {
+      if (!input.checked) return;
+      state.checkout.payment = label;
+      saveCheckout();
+      updateCheckout();
+    });
+    const row = el("label", "choice");
+    row.htmlFor = id;
+    row.append(input, el("span", null, label));
+    paymentRadios.push(input);
+    frag.append(row);
   });
+  paymentOptionsEl.replaceChildren(frag);
+  paymentNoteEl.textContent = STORE.paymentNote || "";
+}
+
+function renderZoneOptions() {
+  const frag = document.createDocumentFragment();
+  const empty = document.createElement("option");
+  empty.value = "";
+  empty.textContent = "Elegí tu zona";
+  frag.append(empty);
+  for (const zone of deliveryConfig().zones || []) {
+    const option = document.createElement("option");
+    option.value = zone.id;
+    option.textContent = `${zone.name}: ${formatPrice(zone.cost)}`;
+    frag.append(option);
+  }
+  deliveryZoneEl.replaceChildren(frag);
+}
+
+function syncCheckoutForm() {
+  const method = state.checkout.method === "delivery" ? "delivery" : "pickup";
+  deliveryPickupRadio.checked = method === "pickup";
+  deliveryHomeRadio.checked = method === "delivery";
+  deliveryZoneEl.value = state.checkout.zone || "";
+  deliveryAddressEl.value = state.checkout.address || "";
+  customerName.value = state.checkout.name || "";
+
+  const payments = STORE.payments || [];
+  if (!payments.includes(state.checkout.payment)) {
+    state.checkout.payment = payments[0] || "";
+  }
+  for (const radio of paymentRadios) {
+    radio.checked = radio.value === state.checkout.payment;
+  }
 }
 
 function renderCart(focusRequest) {
@@ -211,8 +418,7 @@ function renderCart(focusRequest) {
   for (const line of lines) frag.append(buildCartLine(line));
   cartLinesEl.replaceChildren(frag);
 
-  cartTotalEl.textContent = formatPrice(cartTotal(state.cart, PRODUCTS));
-  updateWhatsAppLink();
+  updateCheckout();
 
   if (focusRequest) restoreCartFocus(focusRequest);
 }
@@ -591,7 +797,7 @@ async function shareProduct(product, anchor) {
 let cartOpener = null;
 
 function getFocusable(container) {
-  return [...container.querySelectorAll('a[href], button, input, textarea, [tabindex]:not([tabindex="-1"])')]
+  return [...container.querySelectorAll('a[href], button, select, input, textarea, [tabindex]:not([tabindex="-1"])')]
     .filter((node) => !node.disabled && node.getClientRects().length > 0);
 }
 
@@ -644,6 +850,39 @@ function onKeydown(event) {
     return;
   }
   if (event.key === "Tab" && !cartPanel.hidden) trapFocus(event);
+}
+
+/* ---------- aviso de cerrado ---------- */
+function weekdayNameInStore(date, dayOffset) {
+  const shifted = new Date(date.getTime() + dayOffset * 24 * 60 * 60 * 1000);
+  try {
+    return new Intl.DateTimeFormat("es-AR", {
+      weekday: "long",
+      timeZone: STORE.timeZone,
+    }).format(shifted);
+  } catch {
+    return DAY_FALLBACK[shifted.getDay()];
+  }
+}
+
+function updateStoreStatus() {
+  const now = new Date();
+  const status = storeStatus(now, STORE.schedule, STORE.timeZone);
+
+  if (status.open || !status.nextOpen) {
+    closedBannerEl.hidden = true;
+    closedNoteEl.textContent = "";
+    return;
+  }
+
+  const { dayOffset, time } = status.nextOpen;
+  let when;
+  if (dayOffset === 0) when = `hoy a las ${time}`;
+  else if (dayOffset === 1) when = `mañana a las ${time}`;
+  else when = `el ${weekdayNameInStore(now, dayOffset)} a las ${time}`;
+
+  closedNoteEl.textContent = `Ahora estamos cerrados. Abrimos ${when}. Podés dejar tu pedido y lo preparamos cuando abramos.`;
+  closedBannerEl.hidden = false;
 }
 
 /* ---------- deep link #producto=<id> ---------- */
@@ -707,8 +946,34 @@ cartLinesEl.addEventListener("click", (event) => {
   }
 });
 
-customerName.addEventListener("input", updateWhatsAppLink);
-customerNotes.addEventListener("input", updateWhatsAppLink);
+customerName.addEventListener("input", () => {
+  state.checkout.name = customerName.value;
+  saveCheckout();
+  updateCheckout();
+});
+
+customerNotes.addEventListener("input", updateCheckout);
+
+for (const radio of [deliveryPickupRadio, deliveryHomeRadio]) {
+  radio.addEventListener("change", () => {
+    if (!radio.checked) return;
+    state.checkout.method = radio.value === "delivery" ? "delivery" : "pickup";
+    saveCheckout();
+    updateCheckout();
+  });
+}
+
+deliveryZoneEl.addEventListener("change", () => {
+  state.checkout.zone = deliveryZoneEl.value;
+  saveCheckout();
+  updateCheckout();
+});
+
+deliveryAddressEl.addEventListener("input", () => {
+  state.checkout.address = deliveryAddressEl.value;
+  saveCheckout();
+  updateCheckout();
+});
 
 document.addEventListener("keydown", onKeydown);
 window.addEventListener("hashchange", handleHash);
@@ -721,9 +986,16 @@ footerHours.textContent = STORE.hours;
 footerIg.href = STORE.instagram;
 footerFb.href = STORE.facebook;
 
+renderPaymentOptions();
+renderZoneOptions();
+syncCheckoutForm();
+
 renderChips();
 renderGrid();
 renderCart();
 updateCards();
 applyFilters();
 handleHash();
+
+updateStoreStatus();
+window.setInterval(updateStoreStatus, 60 * 1000);

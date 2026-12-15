@@ -84,7 +84,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   padding-inline: 16px;
 }
 
-:where(a, button, input, textarea, [tabindex]):focus-visible {
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2.5px solid var(--birome);
   outline-offset: 2px;
 }
@@ -196,6 +196,21 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   .brand-name { flex: 0 1 auto; font-size: 1.5rem; }
   .search { order: 2; flex: 1 1 auto; max-width: 380px; margin-left: auto; }
   .cart-btn { order: 3; }
+}
+
+/* ---------- aviso de cerrado ---------- */
+.closed-banner {
+  background: var(--papel);
+  border-bottom: 1px dashed #C6D0DE;
+}
+.closed-banner .wrap { padding-block: 8px; }
+.closed-note {
+  margin: 0;
+  font-family: var(--mano);
+  font-weight: 700;
+  font-size: .95rem;
+  line-height: 1.3;
+  color: var(--birome);
 }
 
 /* ---------- portada ---------- */
@@ -1086,6 +1101,30 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   background-image: repeating-linear-gradient(90deg, #97A3B5 0 5px, transparent 5px 11px);
 }
 
+/* Subtotal y envío impresos en el ticket, antes del TOTAL. */
+.cart-summary {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 6px;
+  font-size: .86rem;
+}
+.cart-sum-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+}
+.cart-sum-row span:first-child {
+  min-width: 0;
+  color: var(--tinta-2);
+}
+.cart-sum-row span:last-child {
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
 .cart-total {
   display: flex;
   align-items: baseline;
@@ -1133,6 +1172,17 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   font-size: .92rem;
   resize: vertical;
 }
+.field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--linea);
+  border-radius: 8px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-size: .92rem;
+}
 .field input::placeholder,
 .field textarea::placeholder { color: var(--tinta-2); }
 
@@ -1143,7 +1193,80 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   color: var(--tinta-2);
 }
 
+/* Entrega y pago: interfaz en Instrument Sans dentro del ticket. */
+.cart-fieldset {
+  min-width: 0;
+  margin: 0 0 12px;
+  padding: 8px 12px 12px;
+  border: 1.5px solid var(--linea);
+  border-radius: 10px;
+  font-family: var(--texto);
+}
+.cart-fieldset legend {
+  padding: 0 6px;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+.cart-fieldset .cart-note { margin: 6px 0 0; }
+.cart-fieldset .field:last-child { margin-bottom: 0; }
+
+.choice-list {
+  display: grid;
+  gap: 2px;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 2px 4px;
+  border-radius: 8px;
+  font-size: .92rem;
+  cursor: pointer;
+}
+.choice:hover { background: #F2F6FC; }
+.choice input[type="radio"] {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--birome);
+  cursor: pointer;
+}
+.choice:has(input:focus-visible) {
+  outline: 2.5px solid var(--birome);
+  outline-offset: 2px;
+}
+.choice input:focus-visible { outline: none; }
+
+.delivery-details {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--linea-suave);
+}
+
+/* Avisos escritos a mano por el almacenero. */
+.cart-notices {
+  display: grid;
+  gap: 4px;
+  margin: 2px 0 12px;
+}
+.cart-hand {
+  margin: 0;
+  font-family: var(--mano);
+  font-weight: 700;
+  font-size: .95rem;
+  line-height: 1.3;
+  color: var(--birome);
+}
+
+/* Pegado abajo del panel: siempre a mano mientras se completa el pedido */
 .btn-wa {
+  position: sticky;
+  bottom: 10px;
+  z-index: 2;
+  box-shadow: 0 0 0 10px var(--papel), 0 -22px 18px -2px var(--papel);
   width: 100%;
   min-height: 48px;
   font-family: var(--texto);
@@ -1156,6 +1279,37 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   background: var(--wa-hondo);
 }
 .btn-wa svg { width: 18px; height: 18px; }
+.btn-wa[aria-disabled="true"],
+.btn-wa[aria-disabled="true"]:hover {
+  border-color: var(--linea);
+  border-style: dashed;
+  background: transparent;
+  color: var(--tinta-2);
+  cursor: not-allowed;
+}
+
+.wa-hint {
+  margin: 8px 0 0;
+  font-family: var(--texto);
+  font-size: .82rem;
+  line-height: 1.35;
+  color: var(--tinta-2);
+}
+
+/* En celular el carrito es el panel de abajo: se compacta para que no quede eterno. */
+@media (max-width: 759px) {
+  .cart-head { padding: 12px 58px 10px; }
+  .cart-scroll { padding: 10px 14px 24px; }
+  .cart-line { padding: 10px 0; }
+  .cart-line-foot { margin-top: 6px; }
+  .cart-summary { font-size: .82rem; }
+  .cart-total { padding-bottom: 12px; }
+  .cart-total strong { font-size: 1.45rem; }
+  .cart-fieldset { margin-bottom: 10px; padding: 6px 10px 10px; }
+  .field { margin-bottom: 10px; }
+  .delivery-details { margin-top: 6px; padding-top: 8px; }
+  .cart-notices { margin: 0 0 10px; }
+}
 
 @media (min-width: 760px) {
   .cart-panel {

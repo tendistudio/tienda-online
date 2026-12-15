@@ -52,3 +52,15 @@ test("variantLabel y mensaje de WhatsApp con la variante", () => {
   assert.match(t, /2 x Remera básica \(M, Negro\) - \$18\.000/);
   assert.match(t, /1 x Medias x3 - \$4\.000/);
 });
+
+test("precio por tamaño: unitPrice, total y mensaje usan el precio del tamaño elegido", async () => {
+  const { unitPrice } = await import("../js/cart.js");
+  const crema = { id: "crema", name: "Crema", price: 18900, stock: 10, sizes: ["50 ml", "100 ml"], sizePrices: { "100 ml": 29900 } };
+  assert.equal(unitPrice(crema, { size: "50 ml" }), 18900);
+  assert.equal(unitPrice(crema, { size: "100 ml" }), 29900);
+  assert.equal(unitPrice(remera, { size: "M", color: "Negro" }), 9000);
+  const c = { "crema|100 ml|": 2, "crema|50 ml|": 1 };
+  assert.equal(cartTotal(c, [crema]), 2 * 29900 + 18900);
+  const t = decodeURIComponent(whatsappUrl("1", c, [crema]).split("?text=")[1]);
+  assert.match(t, /2 x Crema \(100 ml\) - \$59\.800/);
+});

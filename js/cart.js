@@ -114,12 +114,7 @@ export function cartLines(cart, products = []) {
       const qty = Number(cart[key]) || 0;
       if (qty <= 0) continue;
 
-      const line = {
-        product,
-        qty,
-        subtotal: product.price * qty,
-        key,
-      };
+      const line = { product, qty, subtotal: 0, key };
 
       if (hasVariants(product)) {
         const [, size = "", color = ""] = key.split("|");
@@ -128,6 +123,7 @@ export function cartLines(cart, products = []) {
         if (hasColors(product) && color) variant.color = color;
         line.variant = variant;
       }
+      line.subtotal = unitPrice(product, line.variant) * qty;
 
       lines.push(line);
     }
@@ -311,4 +307,9 @@ export function whatsappUrl(
 // Porcentaje entero de descuento; 0 si no hay un precio anterior mayor al actual.
 export function discountPercent(price, oldPrice) {
   return oldPrice > price ? Math.round((1 - price / oldPrice) * 100) : 0;
+}
+
+// Precio de una unidad: algunos productos cuestan distinto según el tamaño (sizePrices)
+export function unitPrice(product, variant) {
+  return product.sizePrices?.[variant?.size] ?? product.price;
 }

@@ -12,6 +12,7 @@ import {
   storeStatus,
   variantLabel,
   whatsappUrl,
+  unitPrice,
 } from "./cart.js";
 import { STORE, PRODUCTS } from "store-data";
 import { loadSheetProducts } from "./sheet.js";
@@ -28,6 +29,9 @@ const CHECKOUT_KEY = `${STORE_SLUG}.checkout`;
 const DAY_FALLBACK = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 
 const CATEGORY_COLORS = STORE.categoryColors || {};
+// Cada rubro nombra sus variantes a su manera (talle/medida/tamaño, color/metal)
+const SIZE_LABEL = STORE.variantLabels?.size || "Talle";
+const COLOR_LABEL = STORE.variantLabels?.color || "Color";
 const FALLBACK_COLOR = "#334155";
 
 // Íconos SVG estáticos: se insertan con innerHTML pero nunca llevan datos.
@@ -284,7 +288,7 @@ function buildCartLine({ product, qty, subtotal, key, variant }) {
   const info = el("div", "cart-line-info");
   info.append(el("div", "cart-line-name", product.name));
   if (variant) info.append(el("div", "cart-line-variant", variantLabel(variant)));
-  info.append(el("div", "cart-line-unit", `${formatPrice(product.price)} c/u`));
+  info.append(el("div", "cart-line-unit", `${formatPrice(unitPrice(product, variant))} c/u`));
   head.append(info, el("span", "cart-line-subtotal", formatPrice(subtotal)));
 
   const foot = el("div", "cart-line-foot");
@@ -544,6 +548,14 @@ function restoreCartFocus({ id, action }) {
 }
 
 /* ---------- tarjetas de producto ---------- */
+// Con precios por tamaño se muestra "Desde" hasta que se elige uno
+function priceText(product, size) {
+  if (product.sizePrices && !size) {
+    return `Desde ${formatPrice(Math.min(product.price, ...Object.values(product.sizePrices)))}`;
+  }
+  return formatPrice(unitPrice(product, { size }));
+}
+
 function buildVariantPicker(product) {
   const picker = el("div", "variant-picker");
   const hint = el("p", "variant-hint");
@@ -563,9 +575,9 @@ function buildVariantPicker(product) {
       group.buttons[0].tabIndex = 0;
     }
     if (group.kind === "color") {
-      group.label.textContent = selected ? `Color: ${selected}` : "Color";
+      group.label.textContent = selected ? `${COLOR_LABEL}: ${selected}` : COLOR_LABEL;
     } else {
-      group.label.textContent = "Talle";
+      group.label.textContent = SIZE_LABEL;
     }
   }
 
@@ -574,6 +586,7 @@ function buildVariantPicker(product) {
     const group = groups.find((g) => g.kind === kind);
     if (group) syncGroup(group);
     hint.textContent = "";
+    picker.dispatchEvent(new CustomEvent("variantchange", { detail: { ...selection } }));
   }
 
   const kinds = [];
@@ -582,7 +595,7 @@ function buildVariantPicker(product) {
 
   for (const kind of kinds) {
     const options = kind === "size" ? product.sizes : product.colors;
-    const labelText = kind === "size" ? "Talle" : "Color";
+    const labelText = kind === "size" ? SIZE_LABEL : COLOR_LABEL;
 
     const groupEl = el("div", "variant-group");
     groupEl.dataset.kind = kind;
@@ -648,10 +661,8 @@ function buildVariantPicker(product) {
     const group = groups.find((g) => g.kind === kind);
     const target = group.buttons.find((btn) => btn.tabIndex === 0) || group.buttons[0];
     const message = missingSize && missingColor
-      ? "Elegí talle y color"
-      : missingSize
-        ? "Elegí talle"
-        : "Elegí color";
+      ? `Elegí ${SIZE_LABEL.toLowerCase()} y ${COLOR_LABEL.toLowerCase()}`
+      : `Elegí ${(missingSize ? SIZE_LABEL : COLOR_LABEL).toLowerCase()}`;
     return { message, focus: () => target.focus() };
   }
 
@@ -713,7 +724,8 @@ function createCard(product) {
   });
 
   const meta = el("div", "card-meta");
-  meta.append(el("span", "price", formatPrice(product.price)));
+  const priceEl = el("span", "price", priceText(product));
+  meta.append(priceEl);
   if (discount > 0) {
     meta.append(
       el("span", "sr-only", "Antes "),
@@ -742,6 +754,7 @@ function createCard(product) {
 
   if (hasVariants) {
     const variant = buildVariantPicker(product);
+    variant.picker.addEventListener("variantchange", (e) => { priceEl.textContent = priceText(product, e.detail.size); });
 
     actions.append(addBtn, shareBtn);
     body.append(
@@ -1031,7 +1044,7 @@ function positionShareMenu(anchor) {
 function openShareMenu(anchor, url, product) {
   closeShareMenu(false);
 
-  const text = `${product.name} — ${formatPrice(product.price)} en ${STORE.name}`;
+  const text = `${product.name} — ${priceText(product)} en ${STORE.name}`;
 
   const wa = shareLinkItem(
     "whatsapp",
@@ -1068,7 +1081,7 @@ async function shareProduct(product, anchor) {
   const url = productUrl(product.id);
   const data = {
     title: `${product.name} · ${STORE.name}`,
-    text: `${product.name} — ${formatPrice(product.price)}`,
+    text: `${product.name} — ${priceText(product)}`,
     url,
   };
 
@@ -1210,7 +1223,8 @@ function openProduct(id, opener = null) {
 
   const discount = discountPercent(product.price, product.oldPrice);
   const metaFrag = document.createDocumentFragment();
-  metaFrag.append(el("span", "price", formatPrice(product.price)));
+  const pdPriceEl = el("span", "price", priceText(product));
+  metaFrag.append(pdPriceEl);
   if (discount > 0) {
     metaFrag.append(
       el("span", "sr-only", "Antes "),
@@ -1229,6 +1243,7 @@ function openProduct(id, opener = null) {
   const hasColors = Array.isArray(product.colors) && product.colors.length > 0;
   if (hasSizes || hasColors) {
     const picker = buildVariantPicker(product);
+    picker.picker.addEventListener("variantchange", (e) => { pdPriceEl.textContent = priceText(product, e.detail.size); });
     dialogPicker = picker;
     pdVariants.append(picker.picker, picker.hint);
   }

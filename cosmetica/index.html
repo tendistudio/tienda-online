@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Raíz Cosmética Natural · Cosmética natural en pequeños lotes</title>
+  <meta name="description" content="Cosmética natural hecha en pequeños lotes: rostro, cuerpo, cabello y aromas. Armá tu pedido y envialo por WhatsApp.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Raíz Cosmética Natural">
+  <meta property="og:description" content="Cosmética natural hecha en pequeños lotes. Armá tu pedido y envialo por WhatsApp.">
+  <meta property="og:image" content="https://tendistudio.github.io/tienda-online/cosmetica/img/og.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:site_name" content="Tendi Studio">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="https://tendistudio.github.io/tienda-online/cosmetica/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Raíz Cosmética Natural">
+  <meta name="twitter:description" content="Cosmética natural hecha en pequeños lotes. Armá tu pedido y envialo por WhatsApp.">
+  <meta name="twitter:image" content="https://tendistudio.github.io/tienda-online/cosmetica/img/og.jpg?v=2">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232F4A3A'/><text x='50' y='74' font-size='64' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='700'>r</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/raiz.css">
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <h1 class="brand-name" id="store-name">Raíz Cosmética Natural</h1>
+
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/>
+          <path d="m16 16 4.5 4.5"/>
+        </svg>
+        <label class="sr-only" for="search">Buscar productos por nombre</label>
+        <input id="search" type="search" placeholder="Buscar crema, sérum, jabón…" autocomplete="off">
+      </div>
+
+      <button class="cart-btn" id="cart-btn" type="button" aria-label="Abrir carrito" aria-controls="cart-panel" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 4h14v14l-2.3-1.6L14.3 18 12 16.4 9.7 18 7.3 16.4 5 18V4Z"/>
+          <path d="M8.5 8.5h7M8.5 12h7"/>
+        </svg>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="closed-banner" id="closed-banner" hidden>
+    <div class="wrap">
+      <p class="closed-note" id="closed-note" role="status"></p>
+    </div>
+  </div>
+
+  <main class="catalog" id="catalogo">
+    <section class="portada" aria-labelledby="portada-titulo">
+      <div class="wrap portada-inner">
+        <div class="portada-texto">
+          <h2 class="portada-marca" id="portada-titulo">Raíz</h2>
+          <p class="portada-bajada">Cosmética natural hecha en pequeños lotes</p>
+          <ul class="portada-ventajas">
+            <li>Ingredientes naturales</li>
+            <li>Sin testeo en animales</li>
+            <li>Envases retornables</li>
+          </ul>
+        </div>
+
+        <figure class="portada-foto">
+          <img src="img/kit-regalo.jpg" alt="Kit de autocuidado de Raíz: crema de aloe, jabón de avena y bálsamo de cacao" width="900" height="900" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap catalogo-body">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
+
+      <section class="grid" id="grid" aria-label="Productos por categoría"></section>
+
+      <div class="empty" id="empty" role="status" hidden>
+        <p class="empty-title" id="empty-title">No hay nada con ese nombre</p>
+        <p class="empty-text">Probá con otra palabra o mirá todas las categorías.</p>
+        <button class="btn btn-add" id="empty-reset" type="button">Ver todo</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-info">
+        <p class="footer-brand">Raíz Cosmética Natural</p>
+        <p class="footer-line" id="footer-address"></p>
+        <p class="footer-line" id="footer-hours"></p>
+        <p class="footer-firma">Gracias por comprar acá</p>
+      </div>
+      <div class="footer-links">
+        <a id="footer-ig" href="https://instagram.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>Instagram</span>
+        </a>
+        <a id="footer-fb" href="https://facebook.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.6V4.5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2H8.1v3h2.6V21h2.8Z"/>
+          </svg>
+          <span>Facebook</span>
+        </a>
+      </div>
+      <p class="footer-demo">Demo de portfolio · Hecho con HTML, CSS y JavaScript · <a href="https://github.com/tendistudio/tienda-online/blob/main/cosmetica/CREDITOS.md">Créditos de fotos</a></p>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <aside class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+    <div class="cart-head">
+      <h2 class="sr-only" id="cart-title">Tu pedido</h2>
+      <p class="ticket-store">Raíz Cosmética Natural</p>
+      <p class="ticket-date">Pedido por WhatsApp</p>
+      <button class="icon-btn cart-close" id="cart-close" type="button" aria-label="Cerrar carrito"></button>
+    </div>
+
+    <div class="cart-scroll">
+      <div class="cart-empty" id="cart-empty" hidden>
+        <p class="cart-empty-title">El carrito está vacío</p>
+        <p class="cart-empty-text">Sumá productos del catálogo y armamos el pedido.</p>
+        <button class="btn btn-add" id="cart-continue" type="button">Ver el catálogo</button>
+      </div>
+
+      <div id="cart-filled">
+        <ul class="cart-lines" id="cart-lines"></ul>
+
+        <p class="ticket-rule" aria-hidden="true"></p>
+
+        <div class="cart-summary">
+          <p class="cart-sum-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">$0</span>
+          </p>
+          <p class="cart-sum-row">
+            <span id="cart-shipping-label">Retiro en el local</span>
+            <span id="cart-shipping-cost"></span>
+          </p>
+        </div>
+
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cart-total-price">$0</strong>
+        </div>
+
+        <fieldset class="cart-fieldset">
+          <legend>¿Cómo lo recibís?</legend>
+
+          <div class="choice-list">
+            <label class="choice" for="delivery-pickup">
+              <input id="delivery-pickup" type="radio" name="delivery-method" value="pickup" checked>
+              <span>Retiro en el local</span>
+            </label>
+            <label class="choice" for="delivery-delivery">
+              <input id="delivery-delivery" type="radio" name="delivery-method" value="delivery">
+              <span>Envío a domicilio</span>
+            </label>
+          </div>
+
+          <div class="delivery-details" id="delivery-details" hidden>
+            <div class="field">
+              <label for="delivery-zone">Zona de envío</label>
+              <select id="delivery-zone" required>
+                <option value="">Elegí tu zona</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="delivery-address">Dirección</label>
+              <input id="delivery-address" type="text" autocomplete="street-address" placeholder="Sarmiento 1250, 3B" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="cart-fieldset">
+          <legend>¿Cómo pagás?</legend>
+          <div class="choice-list" id="payment-options"></div>
+          <p class="cart-note" id="payment-note"></p>
+        </fieldset>
+
+        <div class="cart-notices" id="cart-notices" aria-live="polite">
+          <p class="cart-hand" id="notice-min" hidden></p>
+          <p class="cart-hand" id="notice-free" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="customer-name">Tu nombre</label>
+          <input id="customer-name" type="text" autocomplete="name" placeholder="Ana">
+        </div>
+
+        <div class="field">
+          <label for="customer-notes">Notas (opcional)</label>
+          <textarea id="customer-notes" rows="2" placeholder="Timbre, aclaraciones de entrega, etc."></textarea>
+        </div>
+
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" hidden>
+      <p class="cart-footer-total"><span>Total</span> <strong id="cart-footer-total"></strong></p>
+      <p class="wa-hint" id="wa-hint" hidden></p>
+      <a class="btn btn-wa" id="wa-link" aria-disabled="true" aria-describedby="wa-hint" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.5L4 20.5l1.4-4.1a8.5 8.5 0 1 1 15.1-4.8Z"/>
+        <path d="M9.4 8.6c.2-.4.8-.4 1 0l.6 1.3c.2.4 0 .8-.3 1l-.4.3a5.3 5.3 0 0 0 2.3 2.3l.3-.4c.2-.3.6-.5 1-.3l1.3.6c.4.2.4.8 0 1-1.1.7-2.5.5-3.8-.4a8 8 0 0 1-3.3-4.5c-.2-.5-.1-.9.3-.9Z"/>
+      </svg>
+      <span>Enviar pedido por WhatsApp</span>
+    </a>
+    </div>
+  </aside>
+
+  <div class="share-menu" id="share-menu" role="menu" aria-label="Compartir producto" hidden></div>
+
+  <button class="cart-bar" id="cart-bar" type="button" aria-controls="cart-panel" hidden>
+    <span class="cart-bar-count" id="cart-bar-count"></span>
+    <span class="cart-bar-total" id="cart-bar-total"></span>
+    <span class="cart-bar-cta">Ver pedido</span>
+  </button>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="pd-name">
+    <button class="pd-close icon-btn" id="pd-close" type="button" aria-label="Cerrar ficha del producto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="pd-gallery">
+      <div class="pd-track" id="pd-track"></div>
+      <div class="pd-thumbs" id="pd-thumbs"></div>
+    </div>
+    <div class="pd-info">
+      <p class="pd-category" id="pd-category"></p>
+      <h2 class="pd-name" id="pd-name"></h2>
+      <div class="pd-meta" id="pd-meta"></div>
+      <p class="pd-desc" id="pd-desc"></p>
+      <div class="pd-variants" id="pd-variants"></div>
+      <div class="pd-actions" id="pd-actions"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="importmap">{ "imports": { "store-data": "./data.js" } }</script>
+  <script type="module" src="../js/app.js"></script>
+</body>
+</html>

@@ -1,32 +1,33 @@
-# Minimarket La Esquina: tienda online con pedidos por WhatsApp
+# Tiendas online con pedidos por WhatsApp
 
-Tienda online para un almacén de barrio. El cliente recorre los pasillos, arma su pedido y lo manda por WhatsApp con el detalle y el total ya calculados. No necesita servidor ni base de datos: se publica gratis y no guarda datos de nadie.
+Tiendas para negocios que venden por WhatsApp: el cliente recorre el catálogo, arma su pedido y lo manda por WhatsApp con el detalle y el total ya calculados. No necesitan servidor ni base de datos: se publican gratis y no guardan datos de nadie.
 
-**Demo:** https://tendistudio.github.io/tienda-online/
+**Inicio con todas las demos:** https://tendistudio.github.io/tienda-online/
 
-![Vista de escritorio](docs/escritorio.jpg)
+| Demo | Rubro | Muestra |
+|---|---|---|
+| [Malva Indumentaria](https://tendistudio.github.io/tienda-online/ropa/) | Ropa | Talles y colores, envíos al interior |
+| [Raíz Cosmética Natural](https://tendistudio.github.io/tienda-online/cosmetica/) | Cosmética y cuidado personal | Tamaños con precio propio, kits de regalo |
+| [Lúa Bijou](https://tendistudio.github.io/tienda-online/joyeria/) | Joyería y bijou | Medidas y metales |
+| [Minimarket La Esquina](https://tendistudio.github.io/tienda-online/almacen/) | Almacén y comercio de barrio | Pasillos por categoría, pedido mínimo |
 
-<img src="docs/celular.jpg" alt="Vista en celular" width="300">
+![Tienda de ropa en escritorio](docs/ropa/escritorio.jpg)
 
 ## Qué hace
-- Productos ordenados por pasillos, con búsqueda (ignora acentos y mayúsculas) y filtro por categoría.
+- Catálogo con fotos, búsqueda (ignora acentos y mayúsculas) y filtro por categoría.
+- Ficha de cada producto con sus fotos.
+- Variantes con nombre propio por rubro (talle, color, tamaño, medida, metal) y precio por tamaño.
 - Ofertas con precio anterior tachado y porcentaje de descuento.
 - Control de stock: avisa las últimas unidades y bloquea lo agotado.
-- El carrito es un ticket de caja y queda guardado aunque se cierre la pestaña.
-- Pedido por WhatsApp con detalle, total, nombre y notas del cliente.
-- Botón para compartir cada producto (WhatsApp, Facebook o copiar link) con vista previa al pegar el link.
+- Carrito que queda guardado aunque se cierre la pestaña, con barra "Ver pedido" siempre a mano.
+- Retiro en el local o envío por zona, envío gratis desde un monto y pedido mínimo.
+- Medios de pago y aviso de "estamos cerrados" según el horario del local.
+- Pedido por WhatsApp con detalle, total, entrega, pago y datos del cliente.
+- Compartir cada producto con vista previa al pegar el link.
 - Pensada primero para celular y accesible (teclado, lector de pantalla, contraste, movimiento reducido).
 
-- Retiro en el local o envío por zona, con envío gratis desde un monto y pedido mínimo.
-- Medios de pago y aviso de "estamos cerrados" según el horario del local.
-
-## Otra demo: tienda de ropa
-**Malva Indumentaria:** https://tendistudio.github.io/tienda-online/ropa/ (mismo motor, otro diseño, con talles y colores).
-
-<img src="docs/ropa/escritorio.jpg" alt="Tienda de ropa en escritorio" width="640">
-
 ## Cómo adaptarla a otro negocio
-Cada tienda es una carpeta con su `index.html`, su `data.js` (nombre, WhatsApp, redes, horarios, envíos, medios de pago y productos) y su hoja de estilos. El resto del código es compartido.
+Cada tienda es una carpeta con su `index.html`, su `data.js` (nombre, WhatsApp, redes, horarios, envíos, medios de pago y productos) y su hoja de estilos. El resto del código (`js/`) es compartido.
 
 ### Productos desde Google Sheets
 El dueño puede cambiar precios y stock desde el celular, sin tocar código:
@@ -37,10 +38,10 @@ El dueño puede cambiar precios y stock desde el celular, sin tocar código:
 Los cambios aparecen en la tienda a los pocos minutos. Si la planilla no responde, la tienda sigue con los productos de `data.js`.
 
 ### Cartel con QR
-`cartel.html` (y `ropa/cartel.html`) es un cartel A5 listo para imprimir y pegar en el mostrador: los clientes escanean el QR y piden desde el celular.
+Cada tienda tiene su `cartel.html`: un cartel A5 listo para imprimir y pegar en el mostrador. Los clientes escanean el QR y piden desde el celular.
 
 ## Tecnología
-HTML, CSS y JavaScript sin frameworks ni paso de compilación. La lógica del carrito (`js/cart.js`) está separada de la interfaz y tiene tests:
+HTML, CSS y JavaScript sin frameworks ni paso de compilación. La lógica del carrito (`js/cart.js`) y la lectura de la planilla (`js/sheet.js`) están separadas de la interfaz y tienen tests:
 
 ```bash
 npm test
@@ -48,7 +49,7 @@ npm test
 
 Para verla localmente: `python -m http.server` y abrir http://localhost:8000.
 
-Fotos: Wikimedia Commons, con licencia libre ([créditos](CREDITOS.md)).
+Fotos: Wikimedia Commons y Openverse, con licencia libre (créditos en el `CREDITOS.md` de cada carpeta).
 
 ---
 Hecho por [Tendi Studio](https://github.com/tendistudio).

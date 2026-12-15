@@ -15,6 +15,8 @@ const HEADER_ALIASES = new Map([
   ["imagen", "image"],
   ["foto", "image"],
   ["image", "image"],
+  ["imagenes", "images"],
+  ["images", "images"],
   ["descripcion", "description"],
   ["description", "description"],
   ["talles", "sizes"],
@@ -204,7 +206,16 @@ export function rowsToProducts(rows) {
       if (Number.isInteger(stock) && stock >= 0) product.stock = stock;
     }
 
-    product.image = sanitizeImage(cell(row, columns.image));
+    const image = sanitizeImage(cell(row, columns.image));
+    product.image = image;
+
+    const extraImages = splitList(cell(row, columns.images))
+      .map((value) => sanitizeImage(value))
+      .filter((value) => value !== "");
+    if (extraImages.length > 0) {
+      product.images = image !== "" ? [image, ...extraImages] : [...extraImages];
+    }
+
     product.description = cell(row, columns.description);
 
     const sizes = splitList(cell(row, columns.sizes));

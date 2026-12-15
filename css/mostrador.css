@@ -631,6 +631,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   border-radius: 9px 9px 0 0;
   background: #EEF2F8;
   overflow: hidden;
+  cursor: pointer;
 }
 .card-media img {
   position: absolute;
@@ -739,6 +740,14 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   line-height: 1.25;
   color: var(--tinta);
 }
+
+/* El nombre de la tarjeta abre la ficha: se ve como texto, no como link. */
+.card-link {
+  color: inherit;
+  text-decoration: none;
+}
+.card-link:hover,
+.card-link:focus-visible { text-decoration: underline; }
 
 .card-desc {
   margin: 0;
@@ -1261,12 +1270,38 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   color: var(--birome);
 }
 
-/* Pegado abajo del panel: siempre a mano mientras se completa el pedido */
+/* Pie fijo del panel: no se desplaza y el contenido nunca pasa por detrás. */
+.cart-footer {
+  flex: 0 0 auto;
+  padding: 12px 16px 20px;
+  background: var(--papel);
+  border-top: 1px solid var(--linea);
+}
+
+.cart-footer-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 10px;
+  font-family: var(--texto);
+}
+.cart-footer-total span {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--tinta-2);
+}
+.cart-footer-total strong {
+  font-family: var(--mono);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--birome);
+  font-variant-numeric: tabular-nums;
+}
+
 .btn-wa {
-  position: sticky;
-  bottom: 10px;
-  z-index: 2;
-  box-shadow: 0 0 0 10px var(--papel), 0 -22px 18px -2px var(--papel);
   width: 100%;
   min-height: 48px;
   font-family: var(--texto);
@@ -1281,17 +1316,17 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .btn-wa svg { width: 18px; height: 18px; }
 .btn-wa[aria-disabled="true"],
 .btn-wa[aria-disabled="true"]:hover {
-  border-color: var(--linea);
-  border-style: dashed;
-  background: transparent;
-  color: var(--tinta-2);
+  border-color: #E3E7EE;
+  border-style: solid;
+  background: #E3E7EE;
+  color: #5B6474;
   cursor: not-allowed;
 }
 
 .wa-hint {
-  margin: 8px 0 0;
+  margin: 0 0 8px;
   font-family: var(--texto);
-  font-size: .82rem;
+  font-size: .78rem;
   line-height: 1.35;
   color: var(--tinta-2);
 }
@@ -1309,6 +1344,9 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   .field { margin-bottom: 10px; }
   .delivery-details { margin-top: 6px; padding-top: 8px; }
   .cart-notices { margin: 0 0 10px; }
+  .cart-footer { padding: 10px 14px 18px; }
+  .cart-footer-total { margin-bottom: 8px; }
+  .cart-footer-total strong { font-size: 1.35rem; }
 }
 
 @media (min-width: 760px) {
@@ -1327,6 +1365,87 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
   }
   .cart-head { padding: 18px 62px 14px; }
   .cart-scroll { padding: 14px 22px 30px; }
+  .cart-footer { padding: 14px 22px 22px; }
+}
+
+/* ---------- barra "Ver pedido" ---------- */
+.cart-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--birome);
+  color: #fff;
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 12px 22px -16px rgba(22, 48, 138, .95);
+  transition: background .15s ease;
+}
+.cart-bar:hover { background: var(--birome-hondo); }
+.cart-bar:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 3px;
+}
+
+.cart-bar-count {
+  font-family: var(--texto);
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cart-bar-total {
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cart-bar-cta {
+  margin-left: auto;
+  padding-left: 10px;
+  border-left: 1px solid rgba(255, 255, 255, .4);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Espacio abajo para que la barra no tape el pie de la página. */
+body.has-cart-bar { padding-bottom: 84px; }
+
+@media (min-width: 900px) {
+  .cart-bar {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    width: auto;
+    gap: 14px;
+    padding: 0 22px;
+    border-radius: 999px;
+  }
+  body.has-cart-bar { padding-bottom: 96px; }
+}
+
+/* Saltito al agregar: solo si se permite movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  #cart-bar.is-bumped,
+  #cart-btn.is-bumped { animation: bump .3s ease; }
+  @keyframes bump {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
 }
 
 /* ---------- menú de compartir ---------- */
@@ -1389,6 +1508,266 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 .toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+/* ---------- ficha de producto ---------- */
+.product-dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: var(--hoja);
+  color: var(--tinta);
+  font-family: var(--texto);
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.product-dialog::backdrop {
+  background: rgba(30, 36, 48, .55);
+}
+
+.product-dialog[open] { display: block; }
+
+.pd-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  background: var(--papel);
+  box-shadow: 0 4px 12px -6px rgba(30, 36, 48, .55);
+}
+
+.pd-gallery {
+  position: relative;
+  background: #EEF2F8;
+  border-bottom: 1px solid var(--linea);
+}
+
+.pd-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.pd-track::-webkit-scrollbar { display: none; }
+
+.pd-img {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.pd-thumbs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  background: var(--papel);
+  scrollbar-width: thin;
+}
+
+.pd-thumb {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 2px solid var(--linea);
+  border-radius: 8px;
+  background: #EEF2F8;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .15s ease;
+}
+.pd-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pd-thumb:hover { border-color: var(--birome); }
+.pd-thumb[aria-current="true"] { border-color: var(--birome); }
+
+.pd-info {
+  padding: 16px 16px 28px;
+  background: var(--papel);
+}
+
+.pd-category {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 600;
+  color: var(--cat, var(--birome));
+}
+
+.pd-name {
+  margin: 0 0 12px;
+  font-family: var(--mano);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--tinta);
+}
+
+.pd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 14px;
+  padding: 10px 0 12px;
+  border-top: 4px solid var(--cat, var(--birome));
+  border-bottom: 1px solid var(--linea-suave);
+}
+
+/* El stock acá va en línea, no como anotación sobre la esquina. */
+.pd-meta .stock {
+  position: static;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: none;
+  font-family: var(--mano);
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--birome);
+}
+.pd-meta .stock--out { color: var(--rojo); }
+
+.pd-desc {
+  margin: 0 0 14px;
+  font-size: .95rem;
+  line-height: 1.45;
+  color: var(--tinta-2);
+}
+
+.pd-variants {
+  margin: 0 0 14px;
+  font-family: var(--texto);
+}
+
+/* Mismo selector de variantes que las tarjetas. */
+.variant-picker {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+.variant-picker .variant-label,
+.variant-picker > p {
+  margin: 0;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--tinta-2);
+}
+.variant-picker button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1.5px solid var(--linea);
+  border-radius: 8px;
+  background: var(--papel);
+  color: var(--tinta);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.variant-picker button:hover:not(:disabled) { border-color: var(--birome); }
+.variant-picker button[aria-pressed="true"],
+.variant-picker button[aria-checked="true"],
+.variant-picker button[aria-selected="true"],
+.variant-picker button.is-selected {
+  background: var(--birome);
+  border-color: var(--birome);
+  color: #fff;
+}
+.variant-picker button:disabled {
+  opacity: .45;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.variant-hint {
+  margin: 6px 0 0;
+  font-family: var(--mano);
+  font-weight: 700;
+  font-size: .86rem;
+  line-height: 1.3;
+  color: var(--tinta-2);
+}
+
+.pd-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--linea-suave);
+}
+.pd-actions .btn-add {
+  flex: 1 1 auto;
+  min-height: 48px;
+  font-size: 1rem;
+}
+.pd-actions .share-btn {
+  width: 44px;
+  height: 44px;
+}
+
+/* Entrada suave del dialog, solo con movimiento permitido. */
+@media (prefers-reduced-motion: no-preference) {
+  .product-dialog[open] { animation: pd-in .22s ease both; }
+  .product-dialog[open]::backdrop { animation: fade-in .22s ease both; }
+  @keyframes pd-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Escritorio: caja centrada de hasta 960px, galería a la izquierda e info a la derecha. */
+@media (min-width: 900px) {
+  .product-dialog {
+    inset: 0;
+    margin: auto;
+    width: min(960px, calc(100vw - 48px));
+    max-width: 960px;
+    height: min(90dvh, 720px);
+    max-height: 90dvh;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .product-dialog[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .pd-close { top: 14px; right: 14px; }
+  .pd-gallery {
+    overflow-y: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--linea);
+  }
+  .pd-info {
+    overflow-y: auto;
+    padding: 24px 26px 28px;
+  }
+  .pd-name { font-size: 1.85rem; }
 }
 
 /* ---------- pie ---------- */
@@ -1490,3 +1869,6 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Con la barra "Ver pedido" visible, el aviso de "Agregado" sube para no quedar tapado */
+body.has-cart-bar .toast { bottom: 88px; }

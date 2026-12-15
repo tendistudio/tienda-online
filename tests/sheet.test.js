@@ -41,3 +41,14 @@ test("rowsToProducts: sin encabezado reconocible devuelve lista vacía", () => {
   assert.deepEqual(rowsToProducts([["foo", "bar"], ["1", "2"]]), []);
   assert.deepEqual(rowsToProducts([]), []);
 });
+
+test("rowsToProducts: columna Imágenes con fotos extra (separadas por coma, mismas reglas de seguridad)", () => {
+  const rows = [
+    ["Nombre", "Precio", "Imagen", "Imágenes"],
+    ["Remera", "9000", "img/a.jpg", "img/b.jpg, https://x.com/c.jpg, javascript:alert(1)"],
+    ["Gorra", "5000", "img/g.jpg", ""],
+  ];
+  const [remera, gorra] = rowsToProducts(rows);
+  assert.deepEqual(remera.images, ["img/a.jpg", "img/b.jpg", "https://x.com/c.jpg"]);
+  assert.equal("images" in gorra, false);
+});

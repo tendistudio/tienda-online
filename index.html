@@ -11,12 +11,17 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Minimarket La Esquina">
   <meta property="og:description" content="Armá tu pedido en el catálogo y envialo por WhatsApp. Retiro en el local o envío en el barrio.">
-  <meta property="og:image" content="https://tendistudio.github.io/tienda-online/img/og.jpg">
+  <meta property="og:image" content="https://tendistudio.github.io/tienda-online/img/og.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:site_name" content="Tendi Studio">
+  <meta property="og:locale" content="es_AR">
   <meta property="og:url" content="https://tendistudio.github.io/tienda-online/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Minimarket La Esquina">
   <meta name="twitter:description" content="Armá tu pedido en el catálogo y envialo por WhatsApp. Retiro en el local o envío en el barrio.">
-  <meta name="twitter:image" content="https://tendistudio.github.io/tienda-online/img/og.jpg">
+  <meta name="twitter:image" content="https://tendistudio.github.io/tienda-online/img/og.jpg?v=2">
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
 
@@ -251,19 +256,46 @@
           <textarea id="customer-notes" rows="2" placeholder="Timbre 2B, sin bolsa, etc."></textarea>
         </div>
 
-        <p class="wa-hint" id="wa-hint" hidden></p>
-        <a class="btn btn-wa" id="wa-link" aria-disabled="true" aria-describedby="wa-hint" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.5L4 20.5l1.4-4.1a8.5 8.5 0 1 1 15.1-4.8Z"/>
-            <path d="M9.4 8.6c.2-.4.8-.4 1 0l.6 1.3c.2.4 0 .8-.3 1l-.4.3a5.3 5.3 0 0 0 2.3 2.3l.3-.4c.2-.3.6-.5 1-.3l1.3.6c.4.2.4.8 0 1-1.1.7-2.5.5-3.8-.4a8 8 0 0 1-3.3-4.5c-.2-.5-.1-.9.3-.9Z"/>
-          </svg>
-          <span>Enviar pedido por WhatsApp</span>
-        </a>
       </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" hidden>
+      <p class="cart-footer-total"><span>Total</span> <strong id="cart-footer-total"></strong></p>
+      <p class="wa-hint" id="wa-hint" hidden></p>
+      <a class="btn btn-wa" id="wa-link" aria-disabled="true" aria-describedby="wa-hint" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 11.6a8.5 8.5 0 0 1-12.4 7.5L4 20.5l1.4-4.1a8.5 8.5 0 1 1 15.1-4.8Z"/>
+        <path d="M9.4 8.6c.2-.4.8-.4 1 0l.6 1.3c.2.4 0 .8-.3 1l-.4.3a5.3 5.3 0 0 0 2.3 2.3l.3-.4c.2-.3.6-.5 1-.3l1.3.6c.4.2.4.8 0 1-1.1.7-2.5.5-3.8-.4a8 8 0 0 1-3.3-4.5c-.2-.5-.1-.9.3-.9Z"/>
+      </svg>
+      <span>Enviar pedido por WhatsApp</span>
+    </a>
     </div>
   </aside>
 
   <div class="share-menu" id="share-menu" role="menu" aria-label="Compartir producto" hidden></div>
+
+  <button class="cart-bar" id="cart-bar" type="button" aria-controls="cart-panel" hidden>
+    <span class="cart-bar-count" id="cart-bar-count"></span>
+    <span class="cart-bar-total" id="cart-bar-total"></span>
+    <span class="cart-bar-cta">Ver pedido</span>
+  </button>
+
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="pd-name">
+    <button class="pd-close icon-btn" id="pd-close" type="button" aria-label="Cerrar ficha del producto">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="pd-gallery">
+      <div class="pd-track" id="pd-track"></div>
+      <div class="pd-thumbs" id="pd-thumbs"></div>
+    </div>
+    <div class="pd-info">
+      <p class="pd-category" id="pd-category"></p>
+      <h2 class="pd-name" id="pd-name"></h2>
+      <div class="pd-meta" id="pd-meta"></div>
+      <p class="pd-desc" id="pd-desc"></p>
+      <div class="pd-variants" id="pd-variants"></div>
+      <div class="pd-actions" id="pd-actions"></div>
+    </div>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

@@ -51,7 +51,7 @@ export const PRODUCTS = [
     stock: 24,
     sizes: ["S", "M", "L", "XL"],
     colors: ["Negro", "Blanco", "Gris melange"],
-    image: "img/remera-basica.jpg",
+    image: "img/remera-basica.jpg?v=2",
     description: "Algodón peinado de 180 g, calce regular y cuello redondo reforzado.",
   },
   {
@@ -63,7 +63,7 @@ export const PRODUCTS = [
     stock: 9,
     sizes: ["S", "M", "L", "XL"],
     colors: ["Negro", "Arena"],
-    image: "img/remera-oversize.jpg",
+    image: "img/remera-oversize.jpg?v=2",
     description: "Algodón pesado de 220 g, calce oversize y estampa al agua.",
   },
   {
@@ -74,7 +74,7 @@ export const PRODUCTS = [
     stock: 12,
     sizes: ["S", "M", "L"],
     colors: ["Blanco", "Celeste"],
-    image: "img/camisa-lino.jpg",
+    image: "img/camisa-lino.jpg?v=2",
     description: "Lino 100%, liviana y fresca. Calce suelto y mangas al codo.",
   },
   {
@@ -85,7 +85,7 @@ export const PRODUCTS = [
     stock: 14,
     sizes: ["S", "M", "L", "XL"],
     colors: ["Gris melange", "Negro", "Verde oliva"],
-    image: "img/buzo-canguro.jpg",
+    image: "img/buzo-canguro.jpg?v=2",
     description: "Frisa invisible de 280 g con canguro y capucha. Calce cómodo.",
   },
   {
@@ -96,7 +96,7 @@ export const PRODUCTS = [
     stock: 2,
     sizes: ["S", "M", "L"],
     colors: ["Azul"],
-    image: "img/campera-jean.jpg",
+    image: "img/campera-jean.jpg?v=2",
     description: "Denim medio de 12 oz con forrería de frisa. Calce clásico.",
   },
   {
@@ -108,7 +108,7 @@ export const PRODUCTS = [
     stock: 6,
     sizes: ["S", "M", "L"],
     colors: ["Malva", "Crudo"],
-    image: "img/sweater-hilo.jpg",
+    image: "img/sweater-hilo.jpg?v=2",
     description: "Hilo de algodón suave, calce boxy. Ideal para media estación.",
   },
   {
@@ -119,7 +119,7 @@ export const PRODUCTS = [
     stock: 16,
     sizes: ["36", "38", "40", "42", "44"],
     colors: ["Azul", "Negro"],
-    image: "img/jean-mom.jpg",
+    image: "img/jean-mom.jpg?v=2",
     description: "Denim rígido de tiro alto, prelavado y pierna recta.",
   },
   {
@@ -130,7 +130,7 @@ export const PRODUCTS = [
     stock: 11,
     sizes: ["S", "M", "L", "XL"],
     colors: ["Gris melange", "Negro"],
-    image: "img/jogger-frisa.jpg",
+    image: "img/jogger-frisa.jpg?v=2",
     description: "Frisa invisible de 260 g, cintura elastizada y puños al tobillo.",
   },
   {
@@ -141,7 +141,7 @@ export const PRODUCTS = [
     stock: 8,
     sizes: ["36", "37", "38", "39", "40", "41", "42", "43"],
     colors: ["Blanco", "Negro"],
-    image: "img/zapatillas-urbanas.jpg",
+    image: "img/zapatillas-urbanas.jpg?v=2",
     description: "Lona y suela de goma, con plantilla acolchada. Talle normal.",
   },
   {
@@ -151,7 +151,7 @@ export const PRODUCTS = [
     price: 14900,
     stock: 20,
     colors: ["Negro", "Verde oliva"],
-    image: "img/gorra-gabardina.jpg",
+    image: "img/gorra-gabardina.jpg?v=2",
     description: "Gabardina de algodón, seis paneles y cierre regulable atrás.",
   },
   {
@@ -161,7 +161,7 @@ export const PRODUCTS = [
     price: 16900,
     stock: 0,
     colors: ["Crudo", "Negro"],
-    image: "img/bolso-tote.jpg",
+    image: "img/bolso-tote.jpg?v=2",
     description: "Lona gruesa de 10 oz con asas reforzadas. Capacidad amplia.",
   },
   {
@@ -170,7 +170,7 @@ export const PRODUCTS = [
     category: "Accesorios",
     price: 8900,
     stock: 30,
-    image: "img/medias-pack.jpg",
+    image: "img/medias-pack.jpg?v=2",
     description: "Pack de tres pares, algodón con elastano. Talle único.",
   },
 ];

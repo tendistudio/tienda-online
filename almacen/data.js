@@ -32,7 +32,7 @@ export const PRODUCTS = [
     price: 5800,
     oldPrice: 6800,
     stock: 12,
-    image: "img/yerba-1kg.jpg",
+    image: "img/yerba-1kg.jpg?v=2",
     description: "Con palo, rinde parejo y no se lava rápido.",
   },
   {
@@ -41,7 +41,7 @@ export const PRODUCTS = [
     category: "Almacén",
     price: 2200,
     stock: 2,
-    image: "img/arroz-1kg.jpg",
+    image: "img/arroz-1kg.jpg?v=2",
     description: "Suelto y parejo, ideal para guisos y ensaladas.",
   },
   {
@@ -50,7 +50,7 @@ export const PRODUCTS = [
     category: "Almacén",
     price: 3600,
     stock: 3,
-    image: "img/aceite-girasol-1l.jpg",
+    image: "img/aceite-girasol-1l.jpg?v=2",
     description: "Sabor suave para freír, saltear y aderezar.",
   },
   {
@@ -60,7 +60,7 @@ export const PRODUCTS = [
     price: 3400,
     oldPrice: 3900,
     stock: 10,
-    image: "img/gaseosa-225l.jpg",
+    image: "img/gaseosa-225l.jpg?v=2",
     description: "La de siempre, bien fría, para toda la mesa.",
   },
   {
@@ -69,7 +69,7 @@ export const PRODUCTS = [
     category: "Bebidas",
     price: 1400,
     stock: 18,
-    image: "img/agua-mineral-15l.jpg",
+    image: "img/agua-mineral-15l.jpg?v=2",
     description: "Liviana y fresca, para tener siempre en la heladera.",
   },
   {
@@ -78,7 +78,7 @@ export const PRODUCTS = [
     category: "Bebidas",
     price: 2200,
     stock: 6,
-    image: "img/cerveza-lata-473.jpg",
+    image: "img/cerveza-lata-473.jpg?v=2",
     description: "Lata grande, bien fría, para el asado del domingo.",
   },
   {
@@ -88,7 +88,7 @@ export const PRODUCTS = [
     price: 1500,
     oldPrice: 1700,
     stock: 9,
-    image: "img/leche-entera-1l.jpg",
+    image: "img/leche-entera-1l.jpg?v=2",
     description: "Larga vida, rinde para el café y la merienda.",
   },
   {
@@ -97,7 +97,7 @@ export const PRODUCTS = [
     category: "Lácteos",
     price: 1600,
     stock: 3,
-    image: "img/yogurt-200g.jpg",
+    image: "img/yogurt-200g.jpg?v=2",
     description: "Cremoso, con el dulzor justo para el postre.",
   },
   {
@@ -106,7 +106,7 @@ export const PRODUCTS = [
     category: "Lácteos",
     price: 5400,
     stock: 0,
-    image: "img/queso-cremoso-500g.jpg",
+    image: "img/queso-cremoso-500g.jpg?v=2",
     description: "Corte parejo, tierno y fácil de untar.",
   },
   {
@@ -115,7 +115,7 @@ export const PRODUCTS = [
     category: "Frutas y verduras",
     price: 2900,
     stock: 14,
-    image: "img/manzana-roja-kg.jpg",
+    image: "img/manzana-roja-kg.jpg?v=2",
     description: "Dulce y crocante, para la vianda y la merienda.",
   },
   {
@@ -124,7 +124,7 @@ export const PRODUCTS = [
     category: "Frutas y verduras",
     price: 2600,
     stock: 7,
-    image: "img/tomate-perita-kg.jpg",
+    image: "img/tomate-perita-kg.jpg?v=2",
     description: "Firme y sabroso, anda bien para salsa y ensalada.",
   },
   {
@@ -133,7 +133,7 @@ export const PRODUCTS = [
     category: "Panadería",
     price: 2700,
     stock: 5,
-    image: "img/pan-lactal.jpg",
+    image: "img/pan-lactal.jpg?v=2",
     description: "Rebanado y tierno, listo para el tostado.",
   },
   {
@@ -142,7 +142,7 @@ export const PRODUCTS = [
     category: "Panadería",
     price: 3400,
     stock: 1,
-    image: "img/pan-frances-kg.jpg",
+    image: "img/pan-frances-kg.jpg?v=2",
     description: "Recién horneado, con corteza crocante.",
   },
   {
@@ -152,7 +152,7 @@ export const PRODUCTS = [
     price: 2800,
     oldPrice: 3300,
     stock: 11,
-    image: "img/detergente-750ml.jpg",
+    image: "img/detergente-750ml.jpg?v=2",
     description: "Rinde bastante y corta bien la grasa.",
   },
   {
@@ -161,7 +161,7 @@ export const PRODUCTS = [
     category: "Limpieza",
     price: 1800,
     stock: 4,
-    image: "img/lavandina-1l.jpg",
+    image: "img/lavandina-1l.jpg?v=2",
     description: "Para pisos, baño y todo lo que pida desinfección.",
   },
   {
@@ -170,7 +170,7 @@ export const PRODUCTS = [
     category: "Limpieza",
     price: 3300,
     stock: 0,
-    image: "img/jabon-polvo-500g.jpg",
+    image: "img/jabon-polvo-500g.jpg?v=2",
     description: "Buen espumado para el lavado de todos los días.",
   },
   {
@@ -179,7 +179,7 @@ export const PRODUCTS = [
     category: "Almacén",
     price: 1300,
     stock: 15,
-    image: "img/fideos-guiseros-500g.jpg",
+    image: "img/fideos-guiseros-500g.jpg?v=2",
     description: "Tirabuzón de sémola, no se pasan de cocción.",
   },
   {
@@ -188,7 +188,7 @@ export const PRODUCTS = [
     category: "Almacén",
     price: 1100,
     stock: 8,
-    image: "img/harina-000-1kg.jpg",
+    image: "img/harina-000-1kg.jpg?v=2",
     description: "Para tortas, rebozar y espesar salsas.",
   },
   {
@@ -197,7 +197,7 @@ export const PRODUCTS = [
     category: "Bebidas",
     price: 2300,
     stock: 7,
-    image: "img/jugo-naranja-1l.jpg",
+    image: "img/jugo-naranja-1l.jpg?v=2",
     description: "Exprimido y bien frío, para el desayuno.",
   },
   {
@@ -206,7 +206,7 @@ export const PRODUCTS = [
     category: "Bebidas",
     price: 4800,
     stock: 5,
-    image: "img/vino-tinto-750.jpg",
+    image: "img/vino-tinto-750.jpg?v=2",
     description: "Mendocino, ideal para el asado.",
   },
   {
@@ -215,7 +215,7 @@ export const PRODUCTS = [
     category: "Lácteos",
     price: 2600,
     stock: 6,
-    image: "img/manteca-200g.jpg",
+    image: "img/manteca-200g.jpg?v=2",
     description: "Para untar en la tostada o cocinar.",
   },
   {
@@ -224,7 +224,7 @@ export const PRODUCTS = [
     category: "Lácteos",
     price: 3200,
     stock: 9,
-    image: "img/dulce-de-leche-400g.jpg",
+    image: "img/dulce-de-leche-400g.jpg?v=2",
     description: "Clásico, espeso, de cuchara.",
   },
   {
@@ -234,7 +234,7 @@ export const PRODUCTS = [
     price: 2100,
     oldPrice: 2500,
     stock: 12,
-    image: "img/banana-kg.jpg",
+    image: "img/banana-kg.jpg?v=2",
     description: "Maduras justas, para la licuadora o la vianda.",
   },
   {
@@ -243,7 +243,7 @@ export const PRODUCTS = [
     category: "Frutas y verduras",
     price: 1200,
     stock: 20,
-    image: "img/papa-kg.jpg",
+    image: "img/papa-kg.jpg?v=2",
     description: "Negra, para puré, horno o fritas.",
   },
   {
@@ -252,7 +252,7 @@ export const PRODUCTS = [
     category: "Frutas y verduras",
     price: 1300,
     stock: 3,
-    image: "img/lechuga-criolla.jpg",
+    image: "img/lechuga-criolla.jpg?v=2",
     description: "Fresca del día, por planta.",
   },
   {
@@ -262,7 +262,7 @@ export const PRODUCTS = [
     price: 6000,
     oldPrice: 7200,
     stock: 4,
-    image: "img/facturas-docena.jpg",
+    image: "img/facturas-docena.jpg?v=2",
     description: "Medialunas y vigilantes, del horno de la mañana.",
   },
   {
@@ -271,7 +271,7 @@ export const PRODUCTS = [
     category: "Panadería",
     price: 1900,
     stock: 6,
-    image: "img/bizcochitos-250g.jpg",
+    image: "img/bizcochitos-250g.jpg?v=2",
     description: "Hojaldrados, para acompañar el mate.",
   },
   {
@@ -280,7 +280,7 @@ export const PRODUCTS = [
     category: "Panadería",
     price: 2500,
     stock: 0,
-    image: "img/prepizza-x2.jpg",
+    image: "img/prepizza-x2.jpg?v=2",
     description: "Masa de la casa, lista para el horno.",
   },
   {
@@ -289,7 +289,7 @@ export const PRODUCTS = [
     category: "Limpieza",
     price: 1500,
     stock: 10,
-    image: "img/esponjas-x3.jpg",
+    image: "img/esponjas-x3.jpg?v=2",
     description: "Doble faz, para la cocina.",
   },
   {
@@ -298,7 +298,7 @@ export const PRODUCTS = [
     category: "Limpieza",
     price: 3100,
     stock: 8,
-    image: "img/papel-higienico-x4.jpg",
+    image: "img/papel-higienico-x4.jpg?v=2",
     description: "Hoja doble, 30 m cada rollo.",
   },
 ];

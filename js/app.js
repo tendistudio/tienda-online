@@ -57,6 +57,7 @@ const ICONS = {
 /* ---------- referencias del DOM ---------- */
 const storeNameEl = document.getElementById("store-name");
 const searchInput = document.getElementById("search");
+const heroEl = document.querySelector(".portada");
 const chipsEl = document.getElementById("chips");
 const gridEl = document.getElementById("grid");
 const emptyEl = document.getElementById("empty");
@@ -928,6 +929,8 @@ function applyFilters() {
   }
 
   emptyEl.hidden = shown > 0;
+  // Mientras se busca, la portada se oculta: en el celular ocupa toda la pantalla y los resultados quedaban fuera de vista
+  if (heroEl) heroEl.hidden = query !== "";
 }
 
 function resetFilters() {

@@ -127,7 +127,20 @@ a {
 /* Portada */
 
 .hero {
-  padding-block: clamp(36px, 7vw, 72px);
+  padding-block: clamp(28px, 5vw, 48px) clamp(44px, 7vw, 72px);
+}
+
+.hero-grid {
+  display: grid;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 48px;
+  }
 }
 
 .sello {
@@ -200,6 +213,183 @@ a {
 @media (max-width: 420px) {
   .acciones .btn {
     flex: 1 1 100%;
+  }
+}
+
+/* Vidriera: la tienda de ejemplo en un celular, sobre el color de su marca */
+
+.vidriera {
+  --tono: #7A4E7F;
+  --escala: 0.7;
+  display: grid;
+  gap: 18px;
+  padding: 18px 16px 20px;
+  color: var(--blanco);
+  background: var(--tono);
+  border-radius: 20px;
+  transition: background-color 0.35s ease;
+}
+
+.rubros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.rubros button {
+  min-height: 40px;
+  padding: 7px 10px;
+  font-family: var(--texto);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--blanco);
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.rubros button:hover {
+  border-color: var(--blanco);
+}
+
+.rubros button[aria-pressed="true"] {
+  color: var(--tono);
+  background: var(--blanco);
+  border-color: var(--blanco);
+}
+
+.rubros button:focus-visible,
+.vidriera-abrir:focus-visible,
+.celu-foto:focus-visible {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 3px;
+}
+
+.escena {
+  display: grid;
+  justify-items: center;
+}
+
+.celu {
+  width: min(250px, 70vw);
+  padding: 8px;
+  background: #1C1C1E;
+  border-radius: 36px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.celu-foto {
+  display: block;
+  overflow: hidden;
+  border-radius: 28px;
+}
+
+.celu-foto img {
+  width: 100%;
+}
+
+.celu-vivo {
+  display: none;
+}
+
+.pedido {
+  position: relative;
+  width: min(290px, 88%);
+  margin-top: -64px;
+}
+
+.pedido-titulo {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: rgba(17, 27, 33, 0.88);
+  border-radius: 999px;
+}
+
+/* Mensaje recibido en WhatsApp */
+.burbuja {
+  position: relative;
+  padding: 10px 12px 24px;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #111B21;
+  background: var(--blanco);
+  border-radius: 0 10px 10px 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.burbuja::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -9px;
+  border-top: 10px solid var(--blanco);
+  border-left: 10px solid transparent;
+}
+
+.burbuja strong {
+  font-weight: 600;
+}
+
+.burbuja-hora {
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  font-size: 0.72rem;
+  color: #667781;
+}
+
+.vidriera-abrir {
+  justify-self: center;
+  font-weight: 600;
+  color: var(--blanco);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .escena {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .rubros button {
+    padding-inline: 16px;
+    font-size: 0.95rem;
+  }
+
+  .pedido {
+    flex: 0 0 236px;
+    margin: 0 0 56px -36px;
+  }
+
+  /* La tienda funciona de verdad: se carga en tamaño de celular (390px) y se achica para que entre */
+  .vidriera.en-vivo .celu {
+    width: calc(390px * var(--escala) + 16px);
+    height: calc(760px * var(--escala) + 16px);
+    overflow: hidden;
+  }
+
+  .vidriera.en-vivo .celu-foto {
+    display: none;
+  }
+
+  .vidriera.en-vivo .celu-vivo {
+    display: block;
+    width: 390px;
+    height: 760px;
+    border: 0;
+    border-radius: calc(28px / var(--escala));
+    background: var(--blanco);
+    transform: scale(var(--escala));
+    transform-origin: 0 0;
   }
 }
 
@@ -316,16 +506,27 @@ a {
   list-style: none;
 }
 
-@media (min-width: 620px) {
-  .incluye-lista {
+.incluye-grupos {
+  display: grid;
+  gap: 32px;
+  margin-top: 28px;
+}
+
+@media (min-width: 760px) {
+  .incluye-grupos {
     grid-template-columns: 1fr 1fr;
+    gap: 48px;
   }
 }
 
-@media (min-width: 940px) {
-  .incluye-lista {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
+.incluye-grupo h3 {
+  padding-bottom: 12px;
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--azul);
+}
+
+.incluye-grupo .incluye-lista {
+  margin-top: 16px;
 }
 
 .incluye-lista li {
@@ -401,8 +602,20 @@ a {
 .cierre-panel {
   padding: clamp(28px, 5vw, 48px) 20px;
   text-align: center;
+  color: var(--blanco);
+  background: var(--azul);
+  border-radius: 20px;
+}
+
+.cierre-panel .btn-primario {
+  color: var(--azul);
+  background: var(--blanco);
+  border-color: var(--blanco);
+}
+
+.cierre-panel .btn-primario:hover {
   background: var(--gris);
-  border-radius: 16px;
+  border-color: var(--gris);
 }
 
 .cierre-panel h2 {

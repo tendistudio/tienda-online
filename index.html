@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tendi.css?v=202612152234">
+  <link rel="stylesheet" href="css/tendi.css?v=202612152257">
 </head>
 <body>
   <header class="site-header">
@@ -36,13 +36,55 @@
 
   <main>
     <section class="hero">
-      <div class="wrap">
-        <p class="sello">Sin comisiones por venta</p>
-        <h1>Tu tienda online con pedidos por WhatsApp</h1>
-        <p class="bajada">Tus clientes eligen los productos, arman el pedido y te lo mandan por WhatsApp con el total calculado. Sin comisiones por venta y sin pagar una plataforma todos los meses.</p>
-        <div class="acciones">
-          <a class="btn btn-primario" href="https://wa.me/5493644609095?text=Hola!%20Quiero%20una%20tienda%20online%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero mi tienda</a>
-          <a class="btn btn-secundario" href="#ejemplos">Ver ejemplos</a>
+      <div class="wrap hero-grid">
+        <div class="hero-texto">
+          <p class="sello">Sin comisiones por venta</p>
+          <h1>Tu tienda online con pedidos por WhatsApp</h1>
+          <p class="bajada">Tus clientes eligen los productos, arman el pedido y te lo mandan por WhatsApp con el total calculado. Sin pagar una plataforma todos los meses.</p>
+          <div class="acciones">
+            <a class="btn btn-primario" href="https://wa.me/5493644609095?text=Hola!%20Quiero%20una%20tienda%20online%20para%20mi%20negocio" target="_blank" rel="noopener">Quiero mi tienda</a>
+            <a class="btn btn-secundario" href="#ejemplos">Ver ejemplos</a>
+          </div>
+        </div>
+
+        <!-- Vidriera: una tienda de ejemplo funcionando adentro del celular, con el pedido que le llega al dueño -->
+        <div class="vidriera" id="vidriera" style="--tono: #7A4E7F">
+          <div class="rubros" role="group" aria-label="Elegí un rubro">
+            <button type="button" data-tienda="ropa" data-nombre="Malva Indumentaria" data-tono="#7A4E7F" aria-pressed="true">Ropa</button>
+            <button type="button" data-tienda="cosmetica" data-nombre="Raíz Cosmética Natural" data-tono="#2A4937" aria-pressed="false">Cosmética</button>
+            <button type="button" data-tienda="joyeria" data-nombre="Lúa Bijou" data-tono="#8F1B30" aria-pressed="false">Joyería</button>
+            <button type="button" data-tienda="almacen" data-nombre="Minimarket La Esquina" data-tono="#14624A" aria-pressed="false">Almacén</button>
+          </div>
+
+          <div class="escena">
+            <div class="celu">
+              <iframe class="celu-vivo" title="Tienda de ejemplo: Malva Indumentaria"></iframe>
+              <a class="celu-foto" href="ropa/"><img src="img/celu-ropa.jpg" width="390" height="844" alt="Tienda de ejemplo: Malva Indumentaria en el celular" decoding="async"></a>
+            </div>
+
+            <!-- Mismo formato que arma la tienda al enviar el pedido (js/cart.js, whatsappUrl) -->
+            <div class="pedido" aria-live="polite">
+              <p class="pedido-titulo">Así te llega el pedido</p>
+              <div class="burbuja" data-tienda="ropa">
+                <p>Hola! Quiero hacer este pedido:<br>1 x Remera oversize estampada (M, Negro) - $21.900<br>1 x Jean mom tiro alto (38, Azul) - $44.900<br>Subtotal: $66.800<br>Envío a Centro: $2.500<br><strong>Total: $69.300</strong><br>Pago: Transferencia</p>
+                <span class="burbuja-hora">12:04</span>
+              </div>
+              <div class="burbuja" data-tienda="cosmetica" hidden>
+                <p>Hola! Quiero hacer este pedido:<br>1 x Kit de autocuidado - $42.900<br>2 x Bálsamo labial de cacao - $13.800<br>Subtotal: $56.700<br>Envío a Barrio Norte: $3.500<br><strong>Total: $60.200</strong><br>Pago: Mercado Pago</p>
+                <span class="burbuja-hora">12:04</span>
+              </div>
+              <div class="burbuja" data-tienda="joyeria" hidden>
+                <p>Hola! Quiero hacer este pedido:<br>1 x Collar con dije de luna (Dorado) - $26.900<br>1 x Aros de perla (Dorado) - $21.900<br>Subtotal: $48.800<br>Retiro en el local<br><strong>Total: $48.800</strong><br>Pago: Efectivo en el local</p>
+                <span class="burbuja-hora">12:04</span>
+              </div>
+              <div class="burbuja" data-tienda="almacen" hidden>
+                <p>Hola! Quiero hacer este pedido:<br>2 x Yerba mate 1 kg - $11.600<br>1 x Pan francés 1 kg - $3.400<br>3 x Leche entera 1 L - $4.500<br>Subtotal: $19.500<br>Envío a Centro: $1.500<br><strong>Total: $21.000</strong><br>Pago: Efectivo al recibir</p>
+                <span class="burbuja-hora">12:04</span>
+              </div>
+            </div>
+          </div>
+
+          <a class="vidriera-abrir" href="ropa/">Abrir Malva Indumentaria</a>
         </div>
       </div>
     </section>
@@ -107,20 +149,30 @@
     <section class="section incluye" id="incluye">
       <div class="wrap">
         <h2>Qué incluye</h2>
-        <ul class="incluye-lista" role="list">
-          <li>Catálogo con fotos, búsqueda y categorías.</li>
-          <li>Carrito y pedido por WhatsApp con el total calculado.</li>
-          <li>Ficha de cada producto con todas sus fotos.</li>
-          <li>Talles, colores o tamaños para elegir.</li>
-          <li>Ofertas con el precio anterior tachado.</li>
-          <li>Stock visible y productos agotados marcados.</li>
-          <li>Retiro o envío por zona, envío gratis desde un monto y pedido mínimo.</li>
-          <li>Los medios de pago que aceptás.</li>
-          <li>Aviso automático de “estamos cerrados” cuando no atendés.</li>
-          <li>Se ve perfecto en el celular.</li>
-          <li>Cartel con QR para el mostrador.</li>
-          <li>Opción de cambiar precios y stock desde una planilla de Google.</li>
-        </ul>
+        <div class="incluye-grupos">
+          <div class="incluye-grupo">
+            <h3>Para tus clientes</h3>
+            <ul class="incluye-lista" role="list">
+              <li>Catálogo con fotos, búsqueda y categorías.</li>
+              <li>Ficha de cada producto con todas sus fotos.</li>
+              <li>Talles, colores o tamaños para elegir.</li>
+              <li>Ofertas con el precio anterior tachado.</li>
+              <li>Carrito y pedido por WhatsApp con el total calculado.</li>
+              <li>Se ve perfecto en el celular.</li>
+            </ul>
+          </div>
+          <div class="incluye-grupo">
+            <h3>Para vos</h3>
+            <ul class="incluye-lista" role="list">
+              <li>Stock visible y productos agotados marcados.</li>
+              <li>Retiro o envío por zona, envío gratis desde un monto y pedido mínimo.</li>
+              <li>Los medios de pago que aceptás.</li>
+              <li>Aviso automático de “estamos cerrados” cuando no atendés.</li>
+              <li>Cartel con QR para el mostrador.</li>
+              <li>Opción de cambiar precios y stock desde una planilla de Google.</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -160,5 +212,42 @@
       <p class="footer-texto">Tiendas online y páginas web para negocios</p>
     </div>
   </footer>
+  <script>
+    // Vidriera: cambia la tienda del celular, el color y el pedido de ejemplo
+    const vidriera = document.getElementById("vidriera");
+    const botones = vidriera.querySelectorAll("button[data-tienda]");
+    const vivo = vidriera.querySelector(".celu-vivo");
+    const foto = vidriera.querySelector(".celu-foto");
+    const abrir = vidriera.querySelector(".vidriera-abrir");
+    // En celular se muestra una captura: una tienda funcionando adentro de otra pantalla chica no se puede usar
+    const escritorio = matchMedia("(min-width: 900px)");
+    let actual = "ropa";
+
+    function cargarVivo() {
+      if (!escritorio.matches) return;
+      // replace: cambiar de tienda no suma pasos al botón "atrás"
+      if (vivo.getAttribute("src")) vivo.contentWindow.location.replace(new URL(actual + "/", location.href));
+      else vivo.src = actual + "/";
+      vidriera.classList.add("en-vivo");
+    }
+
+    for (const boton of botones) {
+      boton.addEventListener("click", () => {
+        const { tienda, nombre, tono } = boton.dataset;
+        actual = tienda;
+        for (const b of botones) b.setAttribute("aria-pressed", String(b === boton));
+        vidriera.style.setProperty("--tono", tono);
+        vivo.title = "Tienda de ejemplo: " + nombre;
+        foto.href = abrir.href = tienda + "/";
+        foto.querySelector("img").src = "img/celu-" + tienda + ".jpg";
+        foto.querySelector("img").alt = "Tienda de ejemplo: " + nombre + " en el celular";
+        abrir.textContent = "Abrir " + nombre;
+        for (const burbuja of vidriera.querySelectorAll(".burbuja")) burbuja.hidden = burbuja.dataset.tienda !== tienda;
+        cargarVivo();
+      });
+    }
+    cargarVivo();
+    escritorio.addEventListener("change", cargarVivo);
+  </script>
 </body>
 </html>

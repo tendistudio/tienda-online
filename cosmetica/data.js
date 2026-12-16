@@ -62,7 +62,7 @@ export const PRODUCTS = [
     price: 13900,
     oldPrice: 16900,
     stock: 10,
-    image: "img/mascarilla-arcilla.jpg",
+    image: "img/mascarilla-arcilla.jpg?v=2",
     description: "Arcilla verde con té verde y avena. Una vez por semana, diez minutos y aclarar.",
   },
   {
@@ -150,7 +150,7 @@ export const PRODUCTS = [
     price: 42900,
     oldPrice: 49900,
     stock: 9,
-    image: "img/kit-regalo.jpg",
+    image: "img/kit-regalo.jpg?v=2",
     description: "Dos jabones artesanales de glicerina y aceites vegetales en caja transparente con moño. Listo para regalar.",
   },
 ];

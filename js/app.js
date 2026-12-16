@@ -815,6 +815,9 @@ function createCard(product) {
 }
 
 let dialogOpener = null;
+let lastInputWasPointer = false;
+document.addEventListener("pointerdown", () => { lastInputWasPointer = true; }, true);
+document.addEventListener("keydown", () => { lastInputWasPointer = false; }, true);
 let dialogProduct = null;
 let dialogAddBtn = null;
 let dialogPicker = null;
@@ -1282,6 +1285,11 @@ function finishProductClose() {
 
   if (opener && opener.isConnected && typeof opener.focus === "function") {
     opener.focus();
+    // Si la ficha se abrió con mouse o dedo, el foco vuelve igual pero sin el recuadro de teclado
+    if (lastInputWasPointer) {
+      opener.style.outline = "none";
+      opener.addEventListener("blur", () => { opener.style.outline = ""; }, { once: true });
+    }
   }
 }
 

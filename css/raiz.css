@@ -340,7 +340,7 @@ h1, h2, h3, p { overflow-wrap: anywhere; }
 }
 
 /* ---------- filtros ---------- */
-.catalogo-body { padding-block: 24px 56px; }
+.catalogo-body { padding-block: 24px 56px; scroll-margin-top: 72px; } /* el encabezado fijo no tapa los filtros */
 
 .chips {
   display: flex;

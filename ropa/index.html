@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Mono:wght@500;600&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/malva.css?v=202612152228">
+  <link rel="stylesheet" href="../css/malva.css?v=202612152234">
 </head>
 <body>
   <a class="skip-link" href="#catalogo">Saltar al catálogo</a>
@@ -65,22 +65,44 @@
   <main class="catalog" id="catalogo">
     <section class="portada" aria-labelledby="portada-titulo">
       <div class="wrap portada-inner">
-        <h2 class="portada-marca" id="portada-titulo">malva</h2>
-        <p class="portada-bajada">Ropa de todos los días, hecha para durar</p>
+        <div class="portada-texto">
+          <h2 class="portada-titulo" id="portada-titulo">Ropa de todos los días, hecha para durar</h2>
+          <p class="portada-bajada">Remeras, buzos y jeans de algodón. Elegí talle y color, y pedí por WhatsApp.</p>
+          <ul class="portada-sellos">
+            <li>Envío gratis desde $80.000</li>
+            <li>Cambios dentro de los 30 días</li>
+          </ul>
+          <a class="btn btn-add portada-cta" href="#productos">Ver la ropa</a>
+        </div>
 
-        <ul class="portada-tira" aria-hidden="true">
-          <li><img src="img/remera-basica.jpg?v=2" alt="" width="480" height="640" decoding="async"></li>
-          <li><img src="img/buzo-canguro.jpg?v=2" alt="" width="480" height="640" decoding="async"></li>
-          <li><img src="img/jean-mom.jpg?v=2" alt="" width="480" height="640" decoding="async"></li>
+        <!-- Lo más pedido: precios escritos a mano, iguales a los de data.js -->
+        <ul class="portada-destacados" aria-label="Lo más pedido">
+          <li>
+            <a href="#producto=remera-oversize">
+              <span class="destacado-foto"><img src="img/remera-oversize.jpg?v=2" alt="" width="900" height="900" decoding="async"><span class="discount">-19%</span></span>
+              <span class="destacado-nombre">Remera oversize estampada</span>
+              <span class="destacado-precio"><s><span class="sr-only">Antes </span>$26.900</s> $21.900</span>
+            </a>
+          </li>
+          <li>
+            <a href="#producto=buzo-canguro">
+              <span class="destacado-foto"><img src="img/buzo-canguro.jpg?v=2" alt="" width="900" height="900" decoding="async"></span>
+              <span class="destacado-nombre">Buzo canguro de frisa</span>
+              <span class="destacado-precio">$42.900</span>
+            </a>
+          </li>
+          <li>
+            <a href="#producto=jean-mom">
+              <span class="destacado-foto"><img src="img/jean-mom.jpg?v=2" alt="" width="900" height="900" decoding="async"></span>
+              <span class="destacado-nombre">Jean mom tiro alto</span>
+              <span class="destacado-precio">$44.900</span>
+            </a>
+          </li>
         </ul>
-      </div>
-
-      <div class="wrap">
-        <p class="portada-franja">Envío gratis desde $80.000 · Cambios dentro de los 30 días</p>
       </div>
     </section>
 
-    <div class="wrap catalogo-body">
+    <div class="wrap catalogo-body" id="productos">
       <div class="chips" id="chips" role="group" aria-label="Filtrar por categoría"></div>
 
       <section class="grid" id="grid" aria-label="Productos por categoría"></section>
@@ -252,7 +274,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="importmap">{"imports": {"store-data": "./data.js?v=202612152228", "../js/cart.js": "../js/cart.js?v=202612152228", "../js/sheet.js": "../js/sheet.js?v=202612152228"}}</script>
-  <script type="module" src="../js/app.js?v=202612152228"></script>
+  <script type="importmap">{"imports": {"store-data": "./data.js?v=202612152234", "../js/cart.js": "../js/cart.js?v=202612152234", "../js/sheet.js": "../js/sheet.js?v=202612152234"}}</script>
+  <script type="module" src="../js/app.js?v=202612152234"></script>
 </body>
 </html>

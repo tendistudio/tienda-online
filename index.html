@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/tendi.css?v=202612152303">
+  <link rel="stylesheet" href="css/tendi.css?v=202612152325">
 </head>
 <body>
   <header class="site-header">
@@ -196,53 +196,39 @@
       </div>
     </section>
 
-    <section class="section cierre">
-      <div class="wrap">
-        <div class="cierre-panel">
-          <h2>¿Querés ver cómo quedaría tu negocio?</h2>
+    <section class="cierre">
+      <div class="wrap cierre-grid">
+        <div class="cierre-texto">
+          <h2>Tus productos, tu marca, tus pedidos por WhatsApp</h2>
+          <p>Escribime, contame qué vendés y te muestro cómo quedaría tu tienda.</p>
           <a class="btn btn-primario" href="https://wa.me/5493644609095?text=Hola!%20Quiero%20una%20tienda%20online%20para%20mi%20negocio" target="_blank" rel="noopener">Escribime por WhatsApp</a>
         </div>
+        <ul class="cierre-productos" role="list" aria-label="Productos de las tiendas de ejemplo">
+          <li><a href="ropa/#producto=remera-oversize"><img src="img/muestra-remera-oversize.jpg" width="360" height="360" alt="Remera oversize estampada, de Malva Indumentaria" loading="lazy" decoding="async"></a></li>
+          <li><a href="cosmetica/#producto=kit-regalo"><img src="img/muestra-kit-regalo.jpg" width="360" height="360" alt="Kit de autocuidado, de Raíz Cosmética Natural" loading="lazy" decoding="async"></a></li>
+          <li><a href="joyeria/#producto=aros-argolla"><img src="img/muestra-aros-argolla.jpg" width="360" height="360" alt="Aros argolla mediana, de Lúa Bijou" loading="lazy" decoding="async"></a></li>
+          <li><a href="almacen/#producto=facturas-docena"><img src="img/muestra-facturas-docena.jpg" width="360" height="360" alt="Facturas (docena), de Minimarket La Esquina" loading="lazy" decoding="async"></a></li>
+          <li><a href="joyeria/#producto=collar-dije-luna"><img src="img/muestra-collar-dije-luna.jpg" width="360" height="360" alt="Collar con dije de luna, de Lúa Bijou" loading="lazy" decoding="async"></a></li>
+          <li><a href="cosmetica/#producto=serum-vitamina-c"><img src="img/muestra-serum-vitamina-c.jpg" width="360" height="360" alt="Sérum de vitamina C, de Raíz Cosmética Natural" loading="lazy" decoding="async"></a></li>
+          <li><a href="ropa/#producto=buzo-canguro"><img src="img/muestra-buzo-canguro.jpg" width="360" height="360" alt="Buzo canguro de frisa, de Malva Indumentaria" loading="lazy" decoding="async"></a></li>
+          <li><a href="almacen/#producto=yerba-1kg"><img src="img/muestra-yerba-1kg.jpg" width="360" height="360" alt="Yerba mate 1 kg, de Minimarket La Esquina" loading="lazy" decoding="async"></a></li>
+          <li><a href="cosmetica/#producto=crema-aloe"><img src="img/muestra-crema-aloe.jpg" width="360" height="360" alt="Crema facial de aloe, de Raíz Cosmética Natural" loading="lazy" decoding="async"></a></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div class="footer-principal">
-        <p class="footer-marca">tendi</p>
-        <p class="footer-texto">Tiendas online con pedidos por WhatsApp para negocios. Sin comisiones por venta.</p>
-        <a class="btn footer-btn" href="https://wa.me/5493644609095?text=Hola!%20Quiero%20una%20tienda%20online%20para%20mi%20negocio" target="_blank" rel="noopener">Escribime por WhatsApp</a>
-        <p class="footer-numero">+54 9 3644 60-9095</p>
-      </div>
-
-      <nav class="footer-col" aria-label="Tiendas de ejemplo">
-        <h2 class="footer-titulo">Ejemplos</h2>
-        <ul>
-          <li><a href="ropa/">Malva Indumentaria</a></li>
-          <li><a href="cosmetica/">Raíz Cosmética Natural</a></li>
-          <li><a href="joyeria/">Lúa Bijou</a></li>
-          <li><a href="almacen/">Minimarket La Esquina</a></li>
-        </ul>
-      </nav>
-
-      <nav class="footer-col" aria-label="Secciones de la página">
-        <h2 class="footer-titulo">En esta página</h2>
-        <ul>
-          <li><a href="#ejemplos">Ejemplos por rubro</a></li>
-          <li><a href="#incluye">Qué incluye</a></li>
-          <li><a href="#como-trabajamos">Cómo trabajamos</a></li>
-        </ul>
-      </nav>
+    <div class="wrap footer-inner">
+      <a class="footer-marca" href="./">tendi</a>
+      <ul class="footer-links" role="list" aria-label="Tiendas de ejemplo">
+        <li><a href="ropa/">Malva Indumentaria</a></li>
+        <li><a href="cosmetica/">Raíz Cosmética Natural</a></li>
+        <li><a href="joyeria/">Lúa Bijou</a></li>
+        <li><a href="almacen/">Minimarket La Esquina</a></li>
+      </ul>
+      <p class="footer-copy">© 2026 Tendi Studio</p>
     </div>
-
-    <div class="wrap">
-      <div class="footer-base">
-        <p>© 2026 Tendi Studio</p>
-        <a href="#">Volver arriba</a>
-      </div>
-    </div>
-
-    <p class="footer-gigante" aria-hidden="true">tendi</p>
   </footer>
   <script>
     // Vidriera: cambia la tienda del celular, el color y el pedido de ejemplo

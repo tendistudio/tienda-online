@@ -593,146 +593,122 @@ a {
   padding-top: 5px;
 }
 
-/* Cierre */
+/* Cierre: tus productos, tu marca */
 
 .cierre {
-  padding-bottom: clamp(52px, 8vw, 84px);
-}
-
-.cierre-panel {
-  padding: clamp(28px, 5vw, 48px) 20px;
-  text-align: center;
-  color: var(--blanco);
-  background: var(--azul);
-  border-radius: 20px;
-}
-
-.cierre-panel .btn-primario {
-  color: var(--azul);
-  background: var(--blanco);
-  border-color: var(--blanco);
-}
-
-.cierre-panel .btn-primario:hover {
+  padding-block: clamp(52px, 8vw, 80px);
   background: var(--gris);
-  border-color: var(--gris);
 }
 
-.cierre-panel h2 {
-  max-width: 22ch;
-  margin-inline: auto;
-  font-size: clamp(1.5rem, 4.4vw, 2.15rem);
+.cierre-grid {
+  display: grid;
+  gap: 32px;
+  align-items: center;
 }
 
-.cierre-panel .btn {
-  margin-top: 24px;
+@media (min-width: 860px) {
+  .cierre-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+}
+
+.cierre h2 {
+  max-width: 16ch;
+  font-size: clamp(1.7rem, 4.4vw, 2.6rem);
+}
+
+.cierre-texto p {
+  max-width: 42ch;
+  margin-top: 14px;
+  color: var(--texto-suave);
+}
+
+.cierre-texto .btn {
+  margin-top: 26px;
+}
+
+.cierre-productos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .cierre-productos {
+    gap: 12px;
+  }
+}
+
+.cierre-productos a {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.cierre-productos img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.cierre-productos a:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
 }
 
 /* Pie */
 
 .site-footer {
-  padding-top: clamp(44px, 7vw, 64px);
-  color: #C9D2F2;
-  background: #0F1E5A;
-  overflow: hidden;
+  padding-block: 24px;
+  background: var(--blanco);
+  border-top: 1px solid var(--borde);
 }
 
-.footer-grid {
-  display: grid;
-  gap: 32px;
-}
-
-@media (min-width: 760px) {
-  .footer-grid {
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 40px;
-  }
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
 }
 
 .footer-marca {
   font-family: var(--display);
-  font-size: 2rem;
+  font-size: 1.5rem;
   font-weight: 800;
-  line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--blanco);
-}
-
-.footer-texto {
-  max-width: 34ch;
-  margin-top: 10px;
-}
-
-.footer-btn {
-  margin-top: 20px;
   color: var(--azul);
-  background: var(--blanco);
-  border-color: var(--blanco);
+  text-decoration: none;
 }
 
-.footer-btn:hover {
-  background: var(--gris);
-  border-color: var(--gris);
-}
-
-.footer-numero {
-  margin-top: 12px;
-  font-size: 0.95rem;
-}
-
-.footer-titulo {
-  font-family: var(--texto);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  color: var(--blanco);
-}
-
-.footer-col ul {
-  display: grid;
-  gap: 8px;
-  margin: 14px 0 0;
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.site-footer a:not(.btn) {
-  color: #C9D2F2;
+.footer-links a {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--tinta);
   text-decoration: none;
 }
 
-.site-footer a:not(.btn):hover {
-  color: var(--blanco);
+.footer-links a:hover {
+  color: var(--azul);
   text-decoration: underline;
 }
 
-.site-footer a:focus-visible {
-  outline: 3px solid var(--amarillo);
-  outline-offset: 3px;
-}
-
-.footer-base {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 44px;
-  padding-block: 20px;
-  font-size: 0.92rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-/* La marca enorme que se corta contra el borde de abajo */
-.footer-gigante {
-  margin-bottom: -0.2em;
-  font-family: var(--display);
-  font-size: clamp(7rem, 34vw, 24rem);
-  font-weight: 800;
-  line-height: 0.9;
-  letter-spacing: -0.05em;
-  text-align: center;
-  color: #1D3FAF;
-  user-select: none;
+.footer-copy {
+  font-size: 0.9rem;
+  color: var(--texto-suave);
 }
 
 /* Movimiento reducido */

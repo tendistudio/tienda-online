@@ -145,12 +145,12 @@ export const PRODUCTS = [
   },
   {
     id: "kit-regalo",
-    name: "Kit de autocuidado (crema, jabón y bálsamo)",
+    name: "Kit de regalo: jabones artesanales",
     category: "Regalos",
     price: 42900,
     oldPrice: 49900,
     stock: 9,
     image: "img/kit-regalo.jpg",
-    description: "Caja con crema de aloe de 50 ml, jabón de avena y bálsamo de cacao. Con moño de tela.",
+    description: "Dos jabones artesanales de glicerina y aceites vegetales en caja transparente con moño. Listo para regalar.",
   },
 ];

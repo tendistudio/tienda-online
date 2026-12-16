@@ -42,7 +42,7 @@ export const PRODUCTS = [
     sizePrices: { "100 ml": 29900 },
     stock: 14,
     sizes: ["50 ml", "100 ml"],
-    image: "img/crema-aloe.jpg",
+    image: "img/crema-aloe.jpg?v=3",
     description: "Aloe vera y aceite de almendras. Textura liviana para hidratar después de la limpieza.",
   },
   {
@@ -52,7 +52,7 @@ export const PRODUCTS = [
     price: 22900,
     oldPrice: 27900,
     stock: 8,
-    image: "img/serum-vitamina-c.jpg",
+    image: "img/serum-vitamina-c.jpg?v=3",
     description: "Vitamina C al 10% con ácido hialurónico. Tres gotas por la mañana, antes de la crema.",
   },
   {
@@ -62,7 +62,7 @@ export const PRODUCTS = [
     price: 13900,
     oldPrice: 16900,
     stock: 10,
-    image: "img/mascarilla-arcilla.jpg?v=2",
+    image: "img/mascarilla-arcilla.jpg?v=3",
     description: "Arcilla verde con té verde y avena. Una vez por semana, diez minutos y aclarar.",
   },
   {
@@ -71,7 +71,7 @@ export const PRODUCTS = [
     category: "Rostro",
     price: 6900,
     stock: 2,
-    image: "img/balsamo-labial.jpg",
+    image: "img/balsamo-labial.jpg?v=3",
     description: "Manteca de cacao y cera de abejas en barra de 4,5 g. Para labios secos.",
   },
   {
@@ -80,7 +80,7 @@ export const PRODUCTS = [
     category: "Cuerpo",
     price: 7500,
     stock: 26,
-    image: "img/jabon-avena.jpg",
+    image: "img/jabon-avena.jpg?v=3",
     description: "Avena molida y miel de la zona, curado seis semanas. Pastilla de 100 g.",
   },
   {
@@ -91,7 +91,7 @@ export const PRODUCTS = [
     sizePrices: { "250 ml": 38900 },
     stock: 12,
     sizes: ["100 ml", "250 ml"],
-    image: "img/aceite-almendras.jpg",
+    image: "img/aceite-almendras.jpg?v=3",
     description: "Almendras dulces prensadas en frío. Se absorbe rápido y no tiene perfume.",
   },
   {
@@ -100,7 +100,7 @@ export const PRODUCTS = [
     category: "Cuerpo",
     price: 12900,
     stock: 9,
-    image: "img/exfoliante-cafe.jpg",
+    image: "img/exfoliante-cafe.jpg?v=3",
     description: "Café molido y azúcar rubia con aceite de coco. Dos veces por semana, en la ducha.",
   },
   {
@@ -109,7 +109,7 @@ export const PRODUCTS = [
     category: "Cabello",
     price: 8900,
     stock: 0,
-    image: "img/shampoo-solido.jpg",
+    image: "img/shampoo-solido.jpg?v=3",
     description: "Pastilla de 80 g con romero y ortiga. Espuma pareja y rinde unos dos meses.",
   },
   {
@@ -120,7 +120,7 @@ export const PRODUCTS = [
     sizePrices: { "500 ml": 26900 },
     stock: 11,
     sizes: ["250 ml", "500 ml"],
-    image: "img/acondicionador-coco.jpg",
+    image: "img/acondicionador-coco.jpg?v=3",
     description: "Coco y jojoba para después del shampoo, de medios a puntas.",
   },
   {
@@ -131,7 +131,7 @@ export const PRODUCTS = [
     sizePrices: { "300 g": 27900 },
     stock: 2,
     sizes: ["150 g", "300 g"],
-    image: "img/vela-soja.jpg",
+    image: "img/vela-soja.jpg?v=3",
     description: "Cera de soja con flores de lavanda secas. Mecha de algodón, unas 30 horas.",
   },
   {
@@ -140,17 +140,17 @@ export const PRODUCTS = [
     category: "Aromas",
     price: 11900,
     stock: 16,
-    image: "img/bruma-lavanda.jpg",
+    image: "img/bruma-lavanda.jpg?v=3",
     description: "Agua de lavanda y manzanilla en spray de 100 ml. Para sábanas y almohada.",
   },
   {
     id: "kit-regalo",
-    name: "Kit de regalo: jabones artesanales",
+    name: "Kit de autocuidado (crema, jabón y bálsamo)",
     category: "Regalos",
     price: 42900,
     oldPrice: 49900,
     stock: 9,
-    image: "img/kit-regalo.jpg?v=2",
-    description: "Dos jabones artesanales de glicerina y aceites vegetales en caja transparente con moño. Listo para regalar.",
+    image: "img/kit-regalo.jpg?v=3",
+    description: "Caja de cartón natural con crema de aloe de 50 ml, jabón de avena y bálsamo de cacao. Lista para regalar.",
   },
 ];

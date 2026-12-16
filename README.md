@@ -49,7 +49,7 @@ npm test
 
 Para verla localmente: `python -m http.server` y abrir http://localhost:8000.
 
-Fotos: Wikimedia Commons y Openverse, con licencia libre (créditos en el `CREDITOS.md` de cada carpeta).
+Fotos de ropa y almacén: Wikimedia Commons, con licencia libre (créditos en el `CREDITOS.md` de cada carpeta).
 
 ---
 Hecho por [Tendi Studio](https://github.com/tendistudio).

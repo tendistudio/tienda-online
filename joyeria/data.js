@@ -47,7 +47,7 @@ export const PRODUCTS = [
     price: 18900,
     stock: 18,
     colors: ["Dorado", "Plateado"],
-    image: "img/aros-argolla.jpg",
+    image: "img/aros-argolla.jpg?v=3",
     description: "Argollas de 2,5 cm en acero quirúrgico con baño de oro 18k o baño de plata. Livianas, con cierre a presión.",
   },
   {
@@ -57,7 +57,7 @@ export const PRODUCTS = [
     price: 21900,
     stock: 12,
     colors: ["Dorado", "Plateado"],
-    image: "img/aros-perla.jpg",
+    image: "img/aros-perla.jpg?v=3",
     description: "Perla cultivada de 6 mm engarzada en acero quirúrgico con baño de oro o plata. Cierre mariposa.",
   },
   {
@@ -67,7 +67,7 @@ export const PRODUCTS = [
     price: 12900,
     stock: 3,
     colors: ["Dorado", "Plateado"],
-    image: "img/ear-cuff.jpg",
+    image: "img/ear-cuff.jpg?v=3",
     description: "Aro abierto trenzado en acero quirúrgico con baño de oro o plata. Se usa sin perforación, en la oreja.",
   },
   {
@@ -77,7 +77,7 @@ export const PRODUCTS = [
     price: 27900,
     oldPrice: 34900,
     stock: 9,
-    image: "img/set-aros.jpg",
+    image: "img/set-aros.jpg?v=3",
     description: "Tres pares: argolla chica, corazón calado y perla. Acero quirúrgico con baño de oro 18k, en bolsa de terciopelo.",
   },
   {
@@ -87,7 +87,7 @@ export const PRODUCTS = [
     price: 26900,
     stock: 14,
     colors: ["Dorado", "Plateado", "Oro rosa"],
-    image: "img/collar-dije-luna.jpg",
+    image: "img/collar-dije-luna.jpg?v=3",
     description: "Cadena de 45 cm con extensión de 5 cm y dije de luna de 1,2 cm. Acero quirúrgico con baño de oro, plata u oro rosa.",
   },
   {
@@ -96,7 +96,7 @@ export const PRODUCTS = [
     category: "Collares",
     price: 32900,
     stock: 6,
-    image: "img/collar-perlas.jpg",
+    image: "img/collar-perlas.jpg?v=3",
     description: "Perlas cultivadas de 5 mm ensartadas a mano, con broche y terminales de plata 925. Largo 42 cm.",
   },
   {
@@ -107,7 +107,7 @@ export const PRODUCTS = [
     stock: 15,
     sizes: ["40 cm", "45 cm", "50 cm"],
     colors: ["Dorado", "Plateado"],
-    image: "img/cadena-fina.jpg",
+    image: "img/cadena-fina.jpg?v=3",
     description: "Eslabón veneciano de 2 mm en acero quirúrgico con baño de oro o plata. Cierre langostino.",
   },
   {
@@ -118,7 +118,7 @@ export const PRODUCTS = [
     stock: 20,
     sizes: ["14", "15", "16", "17", "18", "19", "20"],
     colors: ["Dorado", "Plateado"],
-    image: "img/anillo-liso.jpg",
+    image: "img/anillo-liso.jpg?v=3",
     description: "Aro de 2 mm en acero quirúrgico con baño de oro 18k o plata. Se apila con todo.",
   },
   {
@@ -129,7 +129,7 @@ export const PRODUCTS = [
     oldPrice: 31900,
     stock: 2,
     sizes: ["14", "15", "16", "17", "18"],
-    image: "img/anillo-piedra.jpg",
+    image: "img/anillo-piedra.jpg?v=3",
     description: "Circonia talla brillante de 4 mm engarzada a mano sobre base de acero quirúrgico con baño de plata 925.",
   },
   {
@@ -140,7 +140,7 @@ export const PRODUCTS = [
     oldPrice: 27900,
     stock: 11,
     colors: ["Dorado", "Plateado"],
-    image: "img/pulsera-esclava.jpg",
+    image: "img/pulsera-esclava.jpg?v=3",
     description: "Pulsera rígida abierta de 1,8 cm de ancho en acero quirúrgico con baño de oro o plata. Se ajusta a la muñeca.",
   },
   {
@@ -149,7 +149,7 @@ export const PRODUCTS = [
     category: "Pulseras",
     price: 9900,
     stock: 0,
-    image: "img/pulsera-hilo-rojo.jpg",
+    image: "img/pulsera-hilo-rojo.jpg?v=3",
     description: "Cordón de cuero trenzado con perla cultivada y cierre de acero quirúrgico. Ajustable de 16 a 20 cm.",
   },
   {
@@ -159,7 +159,7 @@ export const PRODUCTS = [
     price: 17900,
     stock: 13,
     colors: ["Dorado", "Plateado"],
-    image: "img/tobillera.jpg",
+    image: "img/tobillera.jpg?v=3",
     description: "Cadena de 25 cm con extensión de 4 cm y tres dijes en acero quirúrgico con baño de oro o plata.",
   },
 ];

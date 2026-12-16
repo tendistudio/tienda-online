@@ -753,38 +753,19 @@ function createCard(product) {
   const hasVariants = hasSizes || hasColors;
 
   if (hasVariants) {
-    const variant = buildVariantPicker(product);
-    variant.picker.addEventListener("variantchange", (e) => { priceEl.textContent = priceText(product, e.detail.size); });
-
+    // Las opciones se eligen en la ficha: así las tarjetas quedan parejas, sin huecos
+    addBtn.textContent = `Elegir ${(hasSizes ? SIZE_LABEL : COLOR_LABEL).toLowerCase()}`;
+    addBtn.setAttribute("aria-label", `${addBtn.textContent} de ${product.name}`);
     actions.append(addBtn, shareBtn);
-    body.append(
-      nameHeading,
-      el("p", "card-desc", product.description),
-      meta,
-      variant.picker,
-      variant.hint,
-      actions
-    );
+    body.append(nameHeading, el("p", "card-desc", product.description), meta, actions);
     card.append(media, body);
 
     const ref = { card, product, addBtn, hasVariants: true };
 
     addBtn.addEventListener("click", () => {
-      const missing = variant.firstMissing();
-      if (missing) {
-        variant.hint.textContent = missing.message;
-        missing.focus();
-        return;
-      }
-      if (productStockInCart(product) >= product.stock) return;
-      const chosen = variant.selectedVariant();
-      commit(
-        addItem(state.cart, product, 1, chosen),
-        `Agregado: ${product.name} (${variantLabel(chosen)})`
-      );
-      bumpCartTargets();
+      history.replaceState(null, "", `#producto=${encodeURIComponent(product.id)}`);
+      openProduct(product.id, addBtn);
     });
-
     shareBtn.addEventListener("click", () => shareProduct(product, shareBtn));
 
     return ref;
